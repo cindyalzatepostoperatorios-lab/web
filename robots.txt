@@ -1,0 +1,11 @@
+User-agent: Googlebot-Image
+Disallow: /caso-
+Disallow: /res-
+Disallow: /bodytite-
+Disallow: /daimy-
+Disallow: /fibrosis
+
+User-agent: *
+Allow: /
+
+Sitemap: https://cindyalzatepostoperatorios.es/sitemap.xml
