@@ -1421,6 +1421,7 @@ body .confianza li{color:#4E3B17!important}
 .pg-casos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:820px;margin:30px auto 0}
 .pg-casos .res-card{flex:none}
 .pg-casos .ba{max-height:none}
+.pg-casos.uno{grid-template-columns:1fr;max-width:400px}.pg-casos .ba-ver{position:absolute;z-index:4;top:32%;left:50%;max-width:calc(100% - 24px);transform:translate(-50%,-50%);display:grid;gap:3px;justify-items:center;padding:10px 14px;border:1px solid var(--oro-claro,#E9CF94);background:rgba(58,56,53,.74);color:#FBF7F2;font:500 .8rem/1.2 var(--sans);letter-spacing:.05em;cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.pg-casos .ba-ver small{font-size:.66rem;letter-spacing:.02em;opacity:.85}.pg-casos .ba-ver:focus-visible{outline:2px solid var(--oro,#C9A55C);outline-offset:3px}.pg-casos .ba:not(.velado) .ba-ver{display:none}
 @media (max-width:860px){.pg-hero{grid-template-columns:1fr}.pg-hero-foto{max-width:420px}.pg-pasos{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.pg-pasos,.pg-casos{grid-template-columns:1fr}}
 </style>
@@ -1536,8 +1537,33 @@ body .confianza li{color:#4E3B17!important}
     </div>
   </section>
 
+  <!-- CASO -->
+  <section class="bloque gris" id="casos">
+    <div class="wrap">
+      <div class="cab rv">
+        <h2>Caso real <b>de abdominoplastia</b></h2>
+        <div class="sep"><span></span></div>
+        <p>Una clienta que hizo su postoperatorio conmigo. Desliza la barra para comparar.</p>
+      </div>
+      <div class="pg-casos uno">
+        <article class="res-card rv">
+          <div class="ba velado" style="--ar:4/5">
+            <img class="ba-desp" width="900" height="1125" src="caso-abdominoplastia-despues.webp" alt="Abdomen tras el postoperatorio de una abdominoplastia, con la cicatriz ya cerrada" loading="lazy">
+            <div class="ba-antes"><img width="900" height="1125" src="caso-abdominoplastia-antes-velada.webp" data-real="caso-abdominoplastia-antes.webp" alt="Abdomen al inicio del postoperatorio de una abdominoplastia, con la herida reciente" loading="lazy"></div>
+            <span class="chip">Antes</span><span class="chip ba-d chip-oro">Después</span>
+            <div class="ba-linea"><i></i></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Desliza para comparar el antes y el después">
+            <button type="button" class="ba-ver">Ver el antes<small>Imagen de herida reciente</small></button>
+          </div>
+          <div class="res-txt"><b>Postoperatorio de abdominoplastia</b><span>Al inicio del postoperatorio y tras sus sesiones.</span></div>
+        </article>
+      </div>
+      <p class="aviso-res rv">Caso publicado con la autorización por escrito de la clienta. Cada cuerpo y cada cirugía son distintos, por lo que los resultados pueden variar.</p>
+    </div>
+  </section>
+
   <!-- DÓNDE -->
-  <section class="bloque gris">
+  <section class="bloque">
     <div class="wrap pg-texto">
       <div class="cab rv">
         <h2>En Playa de San Juan, <b>Alicante</b></h2>
@@ -1549,7 +1575,7 @@ body .confianza li{color:#4E3B17!important}
   </section>
 
   <!-- PREGUNTAS -->
-  <section class="bloque" id="preguntas">
+  <section class="bloque gris" id="preguntas">
     <div class="wrap">
       <div class="cab rv">
         <h2>Preguntas sobre el postoperatorio <b>de abdominoplastia</b></h2>
@@ -1833,7 +1859,7 @@ document.querySelectorAll('.ft-play').forEach(function(b){b.addEventListener('cl
 </script>
 <script>
 // Comparador antes/después de esta página
-document.querySelectorAll('.pg-casos .ba').forEach(function(b){var i=b.querySelector('input');function set(){b.style.setProperty('--pos',i.value+'%');}i.addEventListener('input',set);set();});
+document.querySelectorAll('.pg-casos .ba').forEach(function(b){var i=b.querySelector('input');function set(){b.style.setProperty('--pos',i.value+'%');}i.addEventListener('input',set);set();var ver=b.querySelector('.ba-ver');if(ver)ver.addEventListener('click',function(){var im=b.querySelector('.ba-antes img');im.src=im.getAttribute('data-real');b.classList.remove('velado');i.focus({preventScroll:true});});});
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
