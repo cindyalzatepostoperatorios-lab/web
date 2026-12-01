@@ -30,7 +30,7 @@
 @font-face{font-family:'Montserrat';font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/montserrat.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 /* champan con brillo en letras grandes */
-.hero h1 em,.hero .script,h2 b,.cab h2 b{background:linear-gradient(100deg,#A98236 0%,#C49B4C 35%,#DDBB72 50%,#C49B4C 65%,#A98236 100%)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#B08A3E!important}
+.hero .lema em,.hero .script,h2 b,.cab h2 b{background:linear-gradient(100deg,#A98236 0%,#C49B4C 35%,#DDBB72 50%,#C49B4C 65%,#A98236 100%)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#B08A3E!important}
 footer .script{background:linear-gradient(100deg,#A8833A 0%,#CFA95C 40%,#E6CB8E 55%,#CFA95C 70%,#A8833A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
 
 .confianza{border-top:1px solid #D9B56E!important;border-bottom:1px solid #D9B56E!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
@@ -53,7 +53,7 @@ body{background:var(--blanco);color:var(--negro);font-family:var(--sans);font-si
 a{color:inherit}
 :focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance;margin:0}
+.hero .lema{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance;margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance;margin:0}.hero h1.eyebrow{font-family:inherit;line-height:1.7;margin:0;text-wrap:balance;color:#86672A;font-weight:600}
 p{margin:0}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:20px}
 .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--gris-osc)}
@@ -107,8 +107,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--oro-grad)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:84px 92px}
 .hero .eyebrow{color:var(--oro-claro)}
-.hero h1{font-size:clamp(2.3rem,5vw,3.9rem);font-weight:400;margin-top:18px;letter-spacing:-.005em}
-.hero h1 em{font-style:italic;color:var(--oro-claro)}
+.hero .lema{font-size:clamp(2.3rem,5vw,3.9rem);font-weight:400;margin-top:18px;letter-spacing:-.005em}
+.hero .lema em{font-style:italic;color:var(--oro-claro)}
 .hero .script{font-size:clamp(2.2rem,4.4vw,3.2rem);color:var(--oro-claro);margin-top:22px}
 .hero .sub{margin-top:6px;letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--gris-claro)}
 .hero p.lead{margin-top:26px;color:#E2DDD4;max-width:52ch;font-weight:300}
@@ -573,7 +573,7 @@ body{background:var(--nude-3)}
 .gris .paso::before{background:var(--nude-2)}
 /* Portada */
 .hero{background:var(--nude);color:var(--tinta)}
-.hero h1{color:var(--tinta)}.hero h1 em,.hero .script{color:var(--oro-osc)}
+.hero .lema{color:var(--tinta)}.hero .lema em,.hero .script{color:var(--oro-osc)}
 .hero .sub{color:var(--tinta-2)}.hero p.lead{color:var(--tinta-2);font-weight:400}
 .fondo-luz{background:radial-gradient(60% 55% at 58% 42%,#F6EDE6 0%,#F6EDE6 40%,#EFE1D6 75%)}
 .fondo-luz span{mix-blend-mode:normal}
@@ -1230,7 +1230,7 @@ header.abierto .nav ul a{border-bottom-color:rgba(201,178,216,.35)!important}
  /* Portada: foto algo más baja y botón de reserva antes del párrafo */
  .escena{height:48svh!important;min-height:330px!important}
  .hero .wrap>div{display:flex;flex-direction:column}
- .hero h1{font-size:clamp(1.9rem,8.4vw,2.4rem)!important}
+ .hero .lema{font-size:clamp(1.9rem,8.4vw,2.4rem)!important}
  .hero .hero-cta{order:4;margin-top:18px}
  .hero .lead{order:5;margin-top:22px!important;font-size:.92rem}
  .hero .wrap{padding-bottom:44px!important}
@@ -1387,7 +1387,7 @@ body .sv-dtexto h3 small{color:#6E5784!important}
 /* Retoque champán (25 nov 2026): el brillo va en los detalles; los textos dorados, un champán más profundo para que se lean bien */
 :root{--oro-osc:#7D5E22}
 body .bloque .cab h2 b,body .nota b{color:#7D5E22}
-.hero h1 em,.hero .script,h2 b,.cab h2 b{background:linear-gradient(100deg,#80612A 0%,#94722F 35%,#9C7A35 50%,#94722F 65%,#80612A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#86672A!important}
+.hero .lema em,.hero .script,h2 b,.cab h2 b{background:linear-gradient(100deg,#80612A 0%,#94722F 35%,#9C7A35 50%,#94722F 65%,#80612A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#86672A!important}
 footer .script{background:none!important;-webkit-text-fill-color:#86672A!important;color:#86672A!important}
 body .cm-vtag,body .cir-tag,body .zonas-ayuda,body .cirugias-tit,body .cm-datos li,body .aviso-res a,body .res-txt span,body .formacion h3{color:#6E5220!important}
 body .confianza li{color:#4E3B17!important}
@@ -1395,7 +1395,7 @@ body .confianza li{color:#4E3B17!important}
 /* Formación: con 4 tarjetas, dos filas de dos */
 @media (min-width:861px){.prof-duo{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:44px 36px!important;max-width:720px;margin-inline:auto}}
 @media (max-width:860px){.prof-duo{grid-template-columns:repeat(4,72%)!important}}
-@media (forced-colors:active){.hero h1 em,.hero .script,h2 b,.cab h2 b,footer .script{background:none!important;-webkit-text-fill-color:currentColor!important}}
+@media (forced-colors:active){.hero .lema em,.hero .script,h2 b,.cab h2 b,footer .script{background:none!important;-webkit-text-fill-color:currentColor!important}}
 .bola-txt .bola-link{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:600;color:#7D5E22;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
 .serv-link{display:block;margin-top:8px;font-size:.8rem;font-weight:600;color:#7D5E22;text-decoration:underline;text-underline-offset:3px}
 </style></head>
@@ -1453,7 +1453,8 @@ body .confianza li{color:#4E3B17!important}
     </div>
     <div class="wrap">
       <div>
-        <h1 class="ent" style="margin-top:0">Tu cirugía es el principio. <em>Tu postoperatorio, la clave de tu resultado.</em></h1>
+        <h1 class="eyebrow ent">Masaje y cuidados postoperatorios en Alicante</h1>
+          <p class="lema ent" style="margin-top:10px">Tu cirugía es el principio. <em>Tu postoperatorio, la clave de tu resultado.</em></p>
         <p class="script ent e2">Tu recuperación,</p>
         <p class="sub ent e2">en las mejores manos</p>
         <p class="lead ent e3">Protocolos de cuidados y masaje postoperatorio en Playa de San Juan, Alicante. Te acompaño en tu recuperación tras la cirugía estética, siempre siguiendo las indicaciones de tu cirujano.</p>
@@ -2005,7 +2006,7 @@ body .confianza li{color:#4E3B17!important}
       <div class="cab rv">
         <h2>Reserva tu cita</h2>
         <div class="sep"><span></span></div>
-        <p>Atención exclusivamente con cita previa en Alicante (Playa de San Juan), de lunes a viernes de 10:00 a 18:00. Escríbeme por WhatsApp y agendamos tu cita.</p>
+        <p>Atención exclusivamente con cita previa en Alicante (Playa de San Juan), de lunes a viernes de 10:00 a 18:00. Muy cerca de San Joan d'Alacant, El Campello y Mutxamel. Escríbeme por WhatsApp y agendamos tu cita.</p>
       </div>
       <div class="datos rv">
         <div><p class="eyebrow">WhatsApp</p><b><a class="js-wa" href="https://wa.me/34645908061" target="_blank" rel="noopener">+34 645 908 061</a></b><small>Respuesta personal · <a class="js-tel" href="tel:+34645908061">o llámame</a></small></div>
@@ -2276,7 +2277,7 @@ document.querySelectorAll('.ft-play').forEach(function(b){b.addEventListener('cl
 "address":{"@type":"PostalAddress","streetAddress":"Avenida Goleta 25, local 5","postalCode":"03540","addressLocality":"Alicante","addressRegion":"Alicante","addressCountry":"ES"},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"18:00"}],
 "geo":{"@type":"GeoCoordinates","latitude":38.3633102,"longitude":-0.4211122},
-"areaServed":["Alicante","Playa de San Juan","San Juan de Alicante"],
+"areaServed":["Alicante","Playa de San Juan","San Juan de Alicante","San Joan d'Alacant","El Campello","Mutxamel"],
 "hasMap":"https://maps.google.com/?cid=1068244130171892962",
 "sameAs":["https://www.instagram.com/cindyalzate_postoperatorios/","https://maps.google.com/?cid=1068244130171892962"]}
 </script>
