@@ -2055,6 +2055,7 @@ body .confianza li{color:#4E3B17!important}
     bing:'Hola Cindy, te he encontrado en Bing y quiero pedir cita.',
     chatgpt:'Hola Cindy, te he encontrado en ChatGPT y quiero pedir cita.',
     copilot:'Hola Cindy, te he encontrado en Copilot y quiero pedir cita.',
+    apple:'Hola Cindy, te he encontrado en Apple Maps y quiero pedir cita.',
     web:'Hola Cindy, te escribo desde la web y quiero pedir cita.'
   };
   var id='';
@@ -2064,6 +2065,7 @@ body .confianza li{color:#4E3B17!important}
   else if(g('utm_source')==='bing') id='bing';
   else if(/^chatgpt/.test(g('utm_source'))) id='chatgpt';
   else if(/^copilot/.test(g('utm_source'))) id='copilot';
+  else if(/^apple/.test(g('utm_source'))) id='apple';
   try{ if(id) sessionStorage.setItem('origen-wa',id); else id=sessionStorage.getItem('origen-wa')||''; }catch(e){}
   var origen=T[id]||T.web;
   var msg=encodeURIComponent(origen);
