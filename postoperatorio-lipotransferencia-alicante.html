@@ -1606,15 +1606,27 @@ body .confianza li{color:#4E3B17!important}
 // Mensaje predefinido de WhatsApp
 (function(){
   // El mensaje de WhatsApp indica de dónde viene la visita (anuncio, Instagram, Google Maps o web).
-  // Solo se lee la dirección de entrada: no se guarda nada en el navegador ni se usan cookies.
+  // Se recuerda solo el origen (una palabra, sin datos personales) en sessionStorage: se borra al cerrar la pestaña, sin cookies.
+  // Así el mensaje conserva el origen aunque la persona cambie de página antes de pulsar el botón. Si llega por otro origen, manda el último.
   var p=new URLSearchParams(location.search), g=function(k){return (p.get(k)||'').toLowerCase();};
-  var origen='Hola Cindy, te escribo desde la web y quiero pedir cita.';
-  if(p.has('gclid')||p.has('gbraid')||p.has('wbraid')||g('utm_medium')==='cpc'||g('utm_source')==='google') origen='Hola Cindy, te he encontrado en un anuncio de Google y quiero pedir cita.';
-  else if(g('utm_source')==='instagram') origen='Hola Cindy, te he encontrado en Instagram y quiero pedir cita.';
-  else if(g('utm_source')==='google_maps') origen='Hola Cindy, te he encontrado en Google Maps y quiero pedir cita.';
-  else if(g('utm_source')==='bing') origen='Hola Cindy, te he encontrado en Bing y quiero pedir cita.';
-  else if(/^chatgpt/.test(g('utm_source'))) origen='Hola Cindy, te he encontrado en ChatGPT y quiero pedir cita.';
-  else if(/^copilot/.test(g('utm_source'))) origen='Hola Cindy, te he encontrado en Copilot y quiero pedir cita.';
+  var T={
+    ads:'Hola Cindy, te he encontrado en un anuncio de Google y quiero pedir cita.',
+    instagram:'Hola Cindy, te he encontrado en Instagram y quiero pedir cita.',
+    maps:'Hola Cindy, te he encontrado en Google Maps y quiero pedir cita.',
+    bing:'Hola Cindy, te he encontrado en Bing y quiero pedir cita.',
+    chatgpt:'Hola Cindy, te he encontrado en ChatGPT y quiero pedir cita.',
+    copilot:'Hola Cindy, te he encontrado en Copilot y quiero pedir cita.',
+    web:'Hola Cindy, te escribo desde la web y quiero pedir cita.'
+  };
+  var id='';
+  if(p.has('gclid')||p.has('gbraid')||p.has('wbraid')||g('utm_medium')==='cpc'||g('utm_source')==='google') id='ads';
+  else if(g('utm_source')==='instagram') id='instagram';
+  else if(g('utm_source')==='google_maps') id='maps';
+  else if(g('utm_source')==='bing') id='bing';
+  else if(/^chatgpt/.test(g('utm_source'))) id='chatgpt';
+  else if(/^copilot/.test(g('utm_source'))) id='copilot';
+  try{ if(id) sessionStorage.setItem('origen-wa',id); else id=sessionStorage.getItem('origen-wa')||''; }catch(e){}
+  var origen=T[id]||T.web;
   var msg=encodeURIComponent(origen);
   document.querySelectorAll('.js-wa').forEach(function(a){a.href="https://wa.me/34645908061?text="+msg;});
 })();
