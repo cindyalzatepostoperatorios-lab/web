@@ -1453,6 +1453,92 @@ body .confianza li{color:#4E3C2C!important}
  .pasos.hilo .f-det{padding-left:46px}
 }
 </style>
+<style id="casos-luz">
+/* Casos reales: foto grande y una línea de luz que pasa del antes al después */
+.cf.barrido{margin-top:26px}
+.cf.barrido .cf-escena{perspective:none;padding:0;overflow:hidden;overflow:clip}
+.cf.barrido .cf-card{width:100%;padding:0;gap:0;border:0;background:none;box-shadow:none!important;cursor:default;visibility:hidden;z-index:1;transition:none;opacity:1}
+.cf.barrido .cf-card.activa,.cf.barrido .cf-card.sale{visibility:visible;transition:transform .8s cubic-bezier(.65,0,.2,1)}
+.cf.barrido .cf-card.activa{z-index:3;box-shadow:none!important}
+.cf.barrido .cf-card.sin{transition:none}
+.cf.barrido .cf-card .res-media{padding:0;background:#EFE1D6;box-shadow:none;border-block:1px solid #CFAA88}
+.cf.barrido .cf-ba{inset:0;box-shadow:none}
+.cf.barrido .cf-ba img{transform:scale(1.09);transition:transform 0s .8s}
+.cf.barrido .activa .cf-ba.vivo img{transform:none;transition:transform 5s cubic-bezier(.2,.6,.2,1)}
+.cf.barrido .cf-ba .chip{top:16px;transition:opacity .35s ease}
+.cf.barrido .cf-ba .chip:not(.ba-d){left:16px}.cf.barrido .cf-ba .ba-d{right:16px}
+.cf.barrido .cf-ba.solo-antes .ba-d,.cf.barrido .cf-ba.solo-despues .chip:not(.ba-d){opacity:0}
+/* la luz solo existe mientras la línea se mueve sola: en reposo las fotos se ven tal cual */
+.cf.barrido .ba-linea::before{content:"";position:absolute;inset:0 -70px;background:linear-gradient(90deg,rgba(255,239,224,0),rgba(255,234,215,.62) 50%,rgba(255,239,224,0));opacity:0;transition:opacity .4s ease}
+.cf.barrido .barriendo .ba-linea::before{opacity:1}
+.cf.barrido .barriendo .ba-linea{width:3px;background:#F3DDC8;box-shadow:0 0 14px 2px rgba(233,206,180,.95)}
+.cf.barrido .ba-linea i{transition:opacity .4s ease,scale .4s cubic-bezier(.2,.7,.2,1)}
+.cf.barrido .auto .ba-linea i{opacity:0;scale:.6}
+/* texto sobre una tarjeta que monta un poco en la foto */
+.cf.barrido .cf-card .res-txt{position:relative;z-index:4;flex:none;margin:-30px 18px 6px;padding:18px 20px 20px;background:#FFFDFB;border:1px solid rgba(201,166,133,.5);box-shadow:0 26px 44px -32px rgba(120,92,150,.65);text-align:center;justify-items:center;gap:6px}
+.cf.barrido .cf-card .res-txt b{font-size:1.32rem;line-height:1.2}
+.cf.barrido .cf-card.activa .res-txt{animation:caso-texto .7s .45s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes caso-texto{from{opacity:0;transform:translateY(22px)}}
+/* miniaturas */
+.cf.barrido .cf-ctrl{gap:10px;padding:18px 18px 8px}
+.cf.barrido .cf-puntos{gap:9px;min-width:0}
+.cf.barrido .cf-puntos button{flex:0 1 54px;width:54px;min-width:0;height:66px;border-radius:0;background:none;border:1px solid rgba(201,166,133,.45);padding:3px;opacity:.62;transition:opacity .3s,box-shadow .3s,transform .16s ease-out}
+.cf.barrido .cf-puntos button img{display:block;width:100%;height:100%;object-fit:cover}
+.cf.barrido .cf-puntos button[aria-current="true"]{width:54px;background:none;opacity:1;box-shadow:0 0 0 1px #CFAA88,0 12px 18px -12px rgba(120,92,150,.7)}
+.cf.barrido .cf-puntos button:active{transform:scale(.95)}
+.cf.barrido .cf-puntos button:focus-visible{outline:2px solid var(--oro,#CFAA88);outline-offset:3px}
+@media (max-width:359px){.cf.barrido .cf-btn{display:none}}
+@media (min-width:861px){
+ .cf.barrido{margin-inline:auto;max-width:980px}
+ .cf.barrido .cf-card{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:center}
+ .cf.barrido .cf-card .res-media{border:1px solid #CFAA88}
+ .cf.barrido .cf-card .res-txt{margin:0 6px 0 -44px;padding:34px 34px 36px;text-align:left;justify-items:start;gap:10px}
+ .cf.barrido .cf-card .res-txt b{font-size:1.9rem}
+ .cf.barrido .cf-card .res-txt span{font-size:1rem}
+ .cf.barrido .cf-puntos button,.cf.barrido .cf-puntos button[aria-current="true"]{width:68px;flex-basis:68px;height:84px}
+}
+@media (prefers-reduced-motion:reduce){.cf.barrido .cf-card,.cf.barrido .cf-card.activa,.cf.barrido .cf-card.sale,.cf.barrido .cf-ba img{transition:none!important;transform:none}.cf.barrido .cf-card.activa .res-txt{animation:none}}
+</style>
+<style id="cubo">
+/* Reseñas en un cubo con los cantos y las esquinas cortadas. Sin JavaScript se quedan como fila. */
+.op-fila.cubo{display:block;position:relative;overflow:hidden;overflow:clip;scroll-snap-type:none;margin:0 calc(50% - 50vw);padding:0;height:calc(var(--cubo-h) + 2*var(--cubo-a) + 74px);perspective:1300px;perspective-origin:50% 44%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.op-fila.cubo:active{cursor:grabbing}
+.op-fila.cubo .eje,.op-fila.cubo .cuerpo{position:absolute;left:50%;top:calc(50% - 12px);width:0;height:0;transform-style:preserve-3d}
+.op-fila.cubo .cuerpo{left:0;top:0;will-change:transform;transition:transform .85s cubic-bezier(.68,0,.18,1)}
+.op-fila.cubo .cuerpo.dedo{transition:none}
+.op-fila.cubo .eje{transform:translateZ(calc(var(--cubo-d) * -1))}
+.op-fila.cubo .res-card,.op-fila.cubo .res-card:hover{position:absolute;left:0;top:0;width:var(--cubo-w);height:var(--cubo-h);margin:calc(var(--cubo-h) / -2) 0 0 calc(var(--cubo-w) / -2);padding:0;gap:0;border:0;box-shadow:none;background:#FCFAFD;overflow:hidden;transform:rotateY(var(--cubo-g)) translateZ(var(--cubo-d));transform-origin:50% 50%;transition:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;visibility:hidden}
+.op-fila.cubo .res-card.cerca{visibility:visible}
+.op-fila.cubo.midiendo .res-card{height:auto}
+/* sombra de las caras que no están de frente */
+.op-fila.cubo .res-card::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#6B4F85,#775C42);opacity:.3;transition:opacity .85s ease;pointer-events:none}
+.op-fila.cubo .res-card.frente::after{opacity:0}
+/* brillo que cruza la cara al llegar */
+.op-fila.cubo .res-card::before{content:"";position:absolute;z-index:3;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,242,230,.5),rgba(255,255,255,0));transform:translateX(-160%) skewX(-16deg);pointer-events:none}
+.op-fila.cubo .res-card.frente.brilla::before{animation:brillo-cubo 1.1s .3s ease-out}
+@keyframes brillo-cubo{to{transform:translateX(330%) skewX(-16deg)}}
+.op-fila.cubo .res-google .res-media.res-cita{padding:24px 22px 6px;border:0;outline:0;background:linear-gradient(180deg,#FFFDFB,#FCFAFD);justify-content:flex-start}
+.op-fila.cubo .res-google blockquote{margin-block:auto}
+.op-fila.cubo .res-google .res-cita-logo{width:64px!important;margin:6px auto 0!important}
+.op-fila.cubo .res-google .res-txt{padding:12px 22px 20px;background:#FCFAFD;text-align:center;justify-items:center}
+/* última cara: resumen de Google */
+.op-fila.cubo .cara-g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.op-fila.cubo .cara-g .g-nota{font-family:var(--serif);font-size:4.4rem;line-height:1;color:var(--negro)}
+.op-fila.cubo .cara-g .g-stars{font-size:1.5rem}
+.op-fila.cubo .cara-g .g-btn{margin:6px 0 0}
+/* cantos y esquinas */
+.op-fila.cubo .canto,.op-fila.cubo .punta,.op-fila.cubo .tapa{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.op-fila.cubo .canto{background:linear-gradient(180deg,#F3DDC8,#CFAA88 30%,#F3DDC8 52%,#CFAA88 78%,#F3DDC8)}
+.op-fila.cubo .canto.h{background:linear-gradient(90deg,#CFAA88,#F3DDC8 48%,#CFAA88)}
+.op-fila.cubo .punta{background:#F3DDC8;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.op-fila.cubo .punta.b{background:#CFAA88;clip-path:polygon(0 0,100% 0,50% 100%)}
+.op-fila.cubo .tapa{background:linear-gradient(135deg,#FBF6EC,#EADCF0)}
+.op-fila.cubo .suelo{position:absolute;left:50%;bottom:4px;width:calc(var(--cubo-w) * .94);height:30px;translate:-50% 0;background:radial-gradient(closest-side,rgba(107,79,133,.34),rgba(107,79,133,0));pointer-events:none}
+.op-ctrl.con-cubo{margin-top:6px}
+.op-ctrl.con-cubo .cf-btn{display:grid}
+.op-ctrl.con-cubo span{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.op-fila.cubo .cuerpo,.op-fila.cubo .res-card::after{transition:none}.op-fila.cubo .res-card::before{display:none}}
+</style>
 <style id="formacion-baraja">
 /* Formación: una baraja de fotos y tres paradas */
 .fm{max-width:940px;margin:0 auto;padding-top:44px;border-top:1px solid rgba(207,170,136,.45);display:grid;gap:26px}
@@ -1495,7 +1581,63 @@ body .confianza li{color:#4E3C2C!important}
 }
 @media (prefers-reduced-motion:reduce){.fm-mazo figure{transition:none}}
 </style>
-<style id="champan">@media (forced-colors:none){.hero .lema em,.hero h1 em,.hero .script,h2 b,.cab h2 b{background:linear-gradient(100deg,#80603F 0%,#946C4A 35%,#A67D5A 50%,#946C4A 65%,#80603F 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}}</style></head>
+<style id="champan">@media (forced-colors:none){.hero .lema em,.hero h1 em,.hero .script,h2 b,.cab h2 b{background:linear-gradient(100deg,#80603F 0%,#946C4A 35%,#A67D5A 50%,#946C4A 65%,#80603F 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}}</style><style id="foto-servicio">.sv-dfoto{min-height:0!important;height:auto!important;aspect-ratio:1280/2272}@media (min-width:761px){.sv-destacado{grid-template-columns:minmax(0,1fr) minmax(0,420px)!important;align-items:center}}</style>
+<style id="esnormal-css">
+/* ¿Esto es normal?: las dudas de siempre, respondidas en un chat */
+#por-que{background:#FAF5F1;z-index:2}
+#por-que .wrap{display:block!important}
+#por-que .cab{text-align:center!important;justify-items:center!important;margin-bottom:28px!important}
+#por-que .cab .sep{margin-inline:auto!important;justify-self:center!important}
+#por-que .cab::before{left:50%!important;transform:translateX(-50%)!important}
+#por-que .nota{text-align:center!important;margin-top:34px!important}
+.nq{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding:30px 20px 34px;background:linear-gradient(180deg,rgba(230,218,238,0) 0,rgba(230,218,238,.5) 22%,#E6DAEE 52%,rgba(230,218,238,.5) 80%,rgba(230,218,238,0) 100%);color:#3A3532}
+.nq-pre{text-align:center}
+.nq-pre p{margin:0;color:#4F453E;font-size:.98rem;line-height:1.55;text-wrap:balance}
+.nq-tit{margin:12px 0 14px;font-family:var(--serif);font-weight:500;font-size:clamp(3.5rem,18.5vw,5.2rem);line-height:.95;letter-spacing:-.02em;color:#5E4875;text-wrap:balance}
+.nq-tit i{font-style:normal;transition:opacity .12s linear}
+.nq.espera .nq-tit i{opacity:0}
+.nq-chat{position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:440px;margin:0 auto;border-radius:22px;overflow:hidden;background:#FFFDFB;color:#3A3532;box-shadow:0 0 0 1px rgba(207,170,136,.45),0 30px 60px -34px rgba(110,80,140,.5)}
+.nq-cab{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(110deg,#F8EDE3,#F3EBF7);box-shadow:0 1px 0 rgba(207,170,136,.45)}
+.nq-cab img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.nq-cab p{margin:0;display:grid;line-height:1.3}
+.nq-cab b{font-weight:600;font-size:1rem;color:#3A3532}
+.nq-cab span{font-size:.8rem;color:#5F5247}
+.nq-log{display:grid;padding:18px 14px 10px}
+.nq-par{display:flex;flex-direction:column;gap:8px}
+.nq-par+.nq-par{margin-top:20px}
+.nq-par p{position:relative;margin:0;max-width:91%;padding:10px 14px;border-radius:17px;font-size:.95rem;line-height:1.45;color:#3A3532}
+.nq-par b{font-weight:600}
+.nq-par a{display:inline-block;padding:4px 0;color:#5E4875;text-underline-offset:3px}
+.nq-yo{align-self:flex-end;background:#F3DDC8;border-bottom-right-radius:5px!important}
+.nq-ella{align-self:flex-start;background:#EDE3F2;border-bottom-left-radius:5px!important}
+.nq-dudas{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;border-top:1px solid rgba(207,170,136,.4)}
+.nq-dudas:empty{display:none}
+.nq-dudas button{min-height:44px;padding:0 15px;border:0;border-radius:99px;background:#FFFDFB;box-shadow:inset 0 0 0 1px #C39A74;font:inherit;font-size:.88rem;color:#3A3532;cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .16s ease-out;-webkit-tap-highlight-color:transparent}
+.nq-dudas button:active{transform:scale(.97)}
+.nq-dudas button[aria-pressed="true"]{background:#5E4875;color:#FFFDFB;box-shadow:none}
+.nq button:focus-visible,.nq a:focus-visible{outline:2px solid #7D6592;outline-offset:2px}
+.nq .nq-wa{display:flex;justify-content:center;margin:0 14px 16px;min-height:50px;font-size:.92rem!important;letter-spacing:.01em!important;text-transform:none;white-space:normal;text-align:center}
+.nq-nota{margin:0;font-size:.8rem;line-height:1.55;color:#5A4F58;text-align:center;text-wrap:balance}
+/* con movimiento: una conversación cada vez */
+.nq.js .nq-par{grid-area:1/1;margin:0;visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .2s ease,transform .25s ease,visibility 0s .25s}
+.nq.js .nq-par.on{visibility:visible;opacity:1;transform:none;transition:none}
+.nq.js .nq-par p{opacity:0;transform:translateY(12px) scale(.96)}
+.nq.js .nq-yo{transform-origin:100% 100%}.nq.js .nq-ella{transform-origin:0 100%}
+.nq.js .nq-par p.ya{opacity:1;transform:none;transition:opacity .25s ease,transform .38s cubic-bezier(.23,1,.32,1)}
+.nq.js .nq-par p.va{opacity:1;transform:none;color:transparent}
+.nq.js .nq-par p.va *{visibility:hidden}
+.nq-par p.va{clip-path:inset(0 calc(100% - 66px) calc(100% - 40px) 0 round 17px)}
+.nq-par p.va::before{content:"";position:absolute;left:16px;top:16px;width:8px;height:8px;border-radius:50%;background:#7D6592;box-shadow:13px 0 #7D6592,26px 0 #7D6592;animation:nqPuntos 1s ease-in-out infinite}
+@keyframes nqPuntos{50%{opacity:.3;transform:translateY(-2px)}}
+.nq{width:100vw;margin-left:calc(50% - 50vw)}
+@media (min-width:861px){
+ .nq{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:center;padding:44px max(40px,calc(50vw - 500px)) 48px}
+ .nq-pre{text-align:left}.nq-pre p{font-size:1.1rem}.nq-tit{font-size:clamp(5rem,8.5vw,7.2rem);margin:18px 0 22px}
+ .nq-nota{grid-column:1/-1}
+}
+@media (hover:hover) and (pointer:fine){.nq-dudas button:not([aria-pressed="true"]):hover{background:#F0E7F5}}
+@media (prefers-reduced-motion:reduce){.nq *,.nq *::before{animation:none!important;transition:none!important}}
+</style></head>
 <body>
 
 <!-- Logo 3D animado de fondo -->
@@ -1541,8 +1683,8 @@ body .confianza li{color:#4E3C2C!important}
       <figure class="retrato" role="img" aria-label="Cindy Alzate">
         <svg class="estela" viewBox="0 0 1100 1650" preserveAspectRatio="none" aria-hidden="true">
           
-          <g class="g-suave"><path class="est-halo" d="M596 223 L555 228 L544 233 L536 238 L528 243 L519 248 L513 253 L507 258 L502 263 L498 268 L493 273 L489 278 L485 283 L480 288 L476 293 L472 298 L470 303 L466 308 L463 313 L460 318 L456 323 L455 328 L452 333 L449 338 L446 343 L444 348 L441 353 L438 358 L436 363 L433 368 L431 373 L428 378 L426 383 L424 388 L422 393 L421 398 L423 403 L421 408 L419 413 L418 418 L416 423 L414 428 L411 433 L409 438 L408 443 L406 448 L405 453 L404 458 L402 463 L400 468 L398 473 L397 478 L395 483 L393 488 L392 493 L390 498 L390 503 L389 508 L388 513 L387 518 L386 523 L385 528 L384 533 L383 538 L382 543 L382 548 L381 553 L381 558 L380 563 L380 568 L379 573 L377 578 L376 583 L375 588 L374 593 L373 598 L372 603 L371 608 L371 613 L372 618 L372 623 L372 628 L372 633 L372 638 L373 643 L373 648 L375 653 L376 658 L378 663 L380 668 L381 673 L381 678 L381 683 L378 688 L374 693 L371 698 L367 703 L360 708 L355 713 L350 718 L342 723 L338 728 L333 733 L328 738 L319 743 L279 748 L241 753 L234 758 L229 763 L225 768 L222 773 L219 778 L217 783 L215 788 L213 793 L212 798 L211 803 L210 808 L210 813 L210 818 L209 823 L207 828 L205 833 L204 838 L203 843 L202 848 L202 853 L201 858 L200 863 L200 868 L199 873 L199 878 L198 883 L198 888 L198 893 L198 898 L198 903 L198 908 L198 913 L198 918 L199 923 L199 928 L199 933 L199 938 L200 943 L200 948 L200 953 L200 958 L197 963 L193 968 L192 973 L192 978 L196 983 L203 988 L204 993 L204 998 L204 1003 L205 1008 L205 1013 L205 1018 L203 1023 L201 1028 L200 1033 L200 1038 L203 1043 L208 1048 L210 1053 L211 1058 L211 1063 L211 1068 L211 1073 L212 1078 L212 1083 L213 1088 L213 1093 L214 1098 L214 1103 L215 1108 L216 1113 L217 1118 L218 1123 L219 1128 L220 1133 L221 1138 L222 1143 L223 1148 L224 1153 L225 1158 L226 1163 L228 1168 L229 1173 L230 1178 L231 1183 L233 1188 L234 1193 L235 1198 L237 1203 L238 1208 L240 1213 L241 1218 L243 1223 L244 1228 L246 1233 L248 1238 L250 1243 L251 1248 L254 1253 L256 1258 L257 1263 L259 1268 L261 1273 L264 1278 L266 1283 L268 1288 L270 1293 L272 1298 L275 1303 L276 1308 L271 1313 L266 1318 L261 1323 L256 1328 L251 1333 L246 1338 L240 1343 L237 1348 L234 1353 L232 1358 L229 1363 L227 1368 L225 1373 L222 1378 L219 1383 L216 1388 L212 1393 L210 1398 L207 1403 L204 1408 L201 1413 L198 1418 L196 1423 L194 1428 L193 1433 L192 1438 L191 1443 L189 1448 L188 1453 L186 1458 L185 1463 L183 1468 L182 1473 L180 1478 L179 1483 L178 1488 L178 1493 L177 1498 L177 1503 L175 1508 L172 1513 L170 1518 L168 1523 L166 1528 L163 1533 L161 1538 L159 1543 L156 1548 L154 1553 L152 1558 L150 1563 L148 1568 L145 1573 L143 1578 L141 1583 L138 1588 L136 1593 L134 1598 L132 1603 L129 1608 L127 1613 L125 1618 L124 1623 L125 1628 L128 1633 L133 1638"/><path class="est-halo" d="M619 223 L629 228 L638 233 L650 238 L659 243 L665 248 L671 253 L678 258 L683 263 L687 268 L692 273 L698 278 L700 283 L705 288 L708 293 L711 298 L715 303 L719 308 L721 313 L723 318 L726 323 L729 328 L732 333 L735 338 L738 343 L741 348 L743 353 L746 358 L749 363 L751 368 L754 373 L756 378 L758 383 L761 388 L764 393 L766 398 L768 403 L769 408 L773 413 L776 418 L778 423 L781 428 L778 433 L784 438 L788 443 L791 448 L793 453 L786 458 L797 463 L799 468 L801 473 L803 478 L805 483 L807 488 L808 493 L809 498 L800 503 L801 508 L804 513 L806 518 L807 523 L809 528 L813 533 L813 538 L815 543 L817 548 L818 553 L820 558 L822 563 L823 568 L824 573 L825 578 L825 583 L826 588 L827 593 L827 598 L829 603 L830 608 L832 613 L833 618 L834 623 L835 628 L834 633 L834 638 L833 643 L832 648 L832 653 L831 658 L830 663 L829 668 L829 673 L827 678 L826 683 L824 688 L822 693 L821 698 L818 703 L816 708 L815 713 L816 718 L817 723 L819 728 L822 733 L827 738 L836 743 L852 748 L873 753 L883 758 L888 763 L892 768 L882 773 L900 778 L915 783 L940 788 L947 793 L951 798 L953 803 L955 808 L956 813 L957 818 L958 823 L958 828 L958 833 L958 838 L959 843 L960 848 L961 853 L962 858 L962 863 L962 868 L961 873 L960 878 L960 883 L960 888 L960 893 L960 898 L960 903 L960 908 L959 913 L959 918 L958 923 L958 928 L957 933 L956 938 L955 943 L955 948 L954 953 L953 958 L952 963 L952 968 L951 973 L950 978 L950 983 L950 988 L949 993 L948 998 L947 1003 L949 1008 L953 1013 L954 1018 L952 1023 L945 1028 L943 1033 L943 1038 L942 1043 L941 1048 L940 1053 L939 1058 L939 1063 L938 1068 L938 1073 L938 1078 L937 1083 L937 1088 L936 1093 L936 1098 L935 1103 L934 1108 L934 1113 L933 1118 L932 1123 L931 1128 L931 1133 L930 1138 L929 1143 L928 1148 L926 1153 L924 1158 L923 1163 L922 1168 L921 1173 L919 1178 L918 1183 L916 1188 L915 1193 L913 1198 L912 1203 L910 1208 L909 1213 L907 1218 L905 1223 L903 1228 L902 1233 L899 1238 L898 1243 L896 1248 L894 1253 L891 1258 L889 1263 L887 1268 L886 1273 L884 1278 L881 1283 L877 1288 L874 1293 L871 1298 L868 1303 L866 1308 L863 1313 L861 1318 L859 1323 L858 1328 L857 1333 L855 1338 L853 1343 L850 1348 L849 1353 L851 1358 L854 1363 L855 1368 L856 1373 L859 1378 L862 1383 L865 1388 L868 1393 L871 1398 L873 1403 L876 1408 L880 1413 L883 1418 L886 1423 L890 1428 L894 1433 L899 1438 L903 1443 L906 1448 L909 1453 L913 1458 L916 1463 L919 1468 L922 1473 L926 1478 L929 1483 L932 1488 L936 1493 L938 1498 L942 1503 L945 1508 L948 1513 L951 1518 L954 1523 L957 1528 L960 1533 L963 1538 L966 1543 L968 1548 L971 1553 L973 1558 L976 1563 L979 1568 L981 1573 L984 1578 L986 1583 L989 1588 L991 1593 L994 1598 L996 1603 L999 1608 L1001 1613 L1003 1618 L1003 1623 L1001 1628 L998 1633 L994 1638"/></g>
-          <g class="g-oro"><path class="est-cometa" d="M596 223 L555 228 L544 233 L536 238 L528 243 L519 248 L513 253 L507 258 L502 263 L498 268 L493 273 L489 278 L485 283 L480 288 L476 293 L472 298 L470 303 L466 308 L463 313 L460 318 L456 323 L455 328 L452 333 L449 338 L446 343 L444 348 L441 353 L438 358 L436 363 L433 368 L431 373 L428 378 L426 383 L424 388 L422 393 L421 398 L423 403 L421 408 L419 413 L418 418 L416 423 L414 428 L411 433 L409 438 L408 443 L406 448 L405 453 L404 458 L402 463 L400 468 L398 473 L397 478 L395 483 L393 488 L392 493 L390 498 L390 503 L389 508 L388 513 L387 518 L386 523 L385 528 L384 533 L383 538 L382 543 L382 548 L381 553 L381 558 L380 563 L380 568 L379 573 L377 578 L376 583 L375 588 L374 593 L373 598 L372 603 L371 608 L371 613 L372 618 L372 623 L372 628 L372 633 L372 638 L373 643 L373 648 L375 653 L376 658 L378 663 L380 668 L381 673 L381 678 L381 683 L378 688 L374 693 L371 698 L367 703 L360 708 L355 713 L350 718 L342 723 L338 728 L333 733 L328 738 L319 743 L279 748 L241 753 L234 758 L229 763 L225 768 L222 773 L219 778 L217 783 L215 788 L213 793 L212 798 L211 803 L210 808 L210 813 L210 818 L209 823 L207 828 L205 833 L204 838 L203 843 L202 848 L202 853 L201 858 L200 863 L200 868 L199 873 L199 878 L198 883 L198 888 L198 893 L198 898 L198 903 L198 908 L198 913 L198 918 L199 923 L199 928 L199 933 L199 938 L200 943 L200 948 L200 953 L200 958 L197 963 L193 968 L192 973 L192 978 L196 983 L203 988 L204 993 L204 998 L204 1003 L205 1008 L205 1013 L205 1018 L203 1023 L201 1028 L200 1033 L200 1038 L203 1043 L208 1048 L210 1053 L211 1058 L211 1063 L211 1068 L211 1073 L212 1078 L212 1083 L213 1088 L213 1093 L214 1098 L214 1103 L215 1108 L216 1113 L217 1118 L218 1123 L219 1128 L220 1133 L221 1138 L222 1143 L223 1148 L224 1153 L225 1158 L226 1163 L228 1168 L229 1173 L230 1178 L231 1183 L233 1188 L234 1193 L235 1198 L237 1203 L238 1208 L240 1213 L241 1218 L243 1223 L244 1228 L246 1233 L248 1238 L250 1243 L251 1248 L254 1253 L256 1258 L257 1263 L259 1268 L261 1273 L264 1278 L266 1283 L268 1288 L270 1293 L272 1298 L275 1303 L276 1308 L271 1313 L266 1318 L261 1323 L256 1328 L251 1333 L246 1338 L240 1343 L237 1348 L234 1353 L232 1358 L229 1363 L227 1368 L225 1373 L222 1378 L219 1383 L216 1388 L212 1393 L210 1398 L207 1403 L204 1408 L201 1413 L198 1418 L196 1423 L194 1428 L193 1433 L192 1438 L191 1443 L189 1448 L188 1453 L186 1458 L185 1463 L183 1468 L182 1473 L180 1478 L179 1483 L178 1488 L178 1493 L177 1498 L177 1503 L175 1508 L172 1513 L170 1518 L168 1523 L166 1528 L163 1533 L161 1538 L159 1543 L156 1548 L154 1553 L152 1558 L150 1563 L148 1568 L145 1573 L143 1578 L141 1583 L138 1588 L136 1593 L134 1598 L132 1603 L129 1608 L127 1613 L125 1618 L124 1623 L125 1628 L128 1633 L133 1638" pathLength="1000"/><path class="est-cometa" d="M619 223 L629 228 L638 233 L650 238 L659 243 L665 248 L671 253 L678 258 L683 263 L687 268 L692 273 L698 278 L700 283 L705 288 L708 293 L711 298 L715 303 L719 308 L721 313 L723 318 L726 323 L729 328 L732 333 L735 338 L738 343 L741 348 L743 353 L746 358 L749 363 L751 368 L754 373 L756 378 L758 383 L761 388 L764 393 L766 398 L768 403 L769 408 L773 413 L776 418 L778 423 L781 428 L778 433 L784 438 L788 443 L791 448 L793 453 L786 458 L797 463 L799 468 L801 473 L803 478 L805 483 L807 488 L808 493 L809 498 L800 503 L801 508 L804 513 L806 518 L807 523 L809 528 L813 533 L813 538 L815 543 L817 548 L818 553 L820 558 L822 563 L823 568 L824 573 L825 578 L825 583 L826 588 L827 593 L827 598 L829 603 L830 608 L832 613 L833 618 L834 623 L835 628 L834 633 L834 638 L833 643 L832 648 L832 653 L831 658 L830 663 L829 668 L829 673 L827 678 L826 683 L824 688 L822 693 L821 698 L818 703 L816 708 L815 713 L816 718 L817 723 L819 728 L822 733 L827 738 L836 743 L852 748 L873 753 L883 758 L888 763 L892 768 L882 773 L900 778 L915 783 L940 788 L947 793 L951 798 L953 803 L955 808 L956 813 L957 818 L958 823 L958 828 L958 833 L958 838 L959 843 L960 848 L961 853 L962 858 L962 863 L962 868 L961 873 L960 878 L960 883 L960 888 L960 893 L960 898 L960 903 L960 908 L959 913 L959 918 L958 923 L958 928 L957 933 L956 938 L955 943 L955 948 L954 953 L953 958 L952 963 L952 968 L951 973 L950 978 L950 983 L950 988 L949 993 L948 998 L947 1003 L949 1008 L953 1013 L954 1018 L952 1023 L945 1028 L943 1033 L943 1038 L942 1043 L941 1048 L940 1053 L939 1058 L939 1063 L938 1068 L938 1073 L938 1078 L937 1083 L937 1088 L936 1093 L936 1098 L935 1103 L934 1108 L934 1113 L933 1118 L932 1123 L931 1128 L931 1133 L930 1138 L929 1143 L928 1148 L926 1153 L924 1158 L923 1163 L922 1168 L921 1173 L919 1178 L918 1183 L916 1188 L915 1193 L913 1198 L912 1203 L910 1208 L909 1213 L907 1218 L905 1223 L903 1228 L902 1233 L899 1238 L898 1243 L896 1248 L894 1253 L891 1258 L889 1263 L887 1268 L886 1273 L884 1278 L881 1283 L877 1288 L874 1293 L871 1298 L868 1303 L866 1308 L863 1313 L861 1318 L859 1323 L858 1328 L857 1333 L855 1338 L853 1343 L850 1348 L849 1353 L851 1358 L854 1363 L855 1368 L856 1373 L859 1378 L862 1383 L865 1388 L868 1393 L871 1398 L873 1403 L876 1408 L880 1413 L883 1418 L886 1423 L890 1428 L894 1433 L899 1438 L903 1443 L906 1448 L909 1453 L913 1458 L916 1463 L919 1468 L922 1473 L926 1478 L929 1483 L932 1488 L936 1493 L938 1498 L942 1503 L945 1508 L948 1513 L951 1518 L954 1523 L957 1528 L960 1533 L963 1538 L966 1543 L968 1548 L971 1553 L973 1558 L976 1563 L979 1568 L981 1573 L984 1578 L986 1583 L989 1588 L991 1593 L994 1598 L996 1603 L999 1608 L1001 1613 L1003 1618 L1003 1623 L1001 1628 L998 1633 L994 1638" pathLength="1000"/></g>
+          <g class="g-suave"><path class="est-halo" d="M611 190 L579 190 L560 195 L548 200 L538 205 L530 210 L523 215 L517 220 L510 225 L504 230 L500 235 L496 240 L492 245 L488 250 L484 255 L480 260 L476 265 L472 270 L469 275 L466 280 L462 285 L459 290 L456 295 L453 300 L451 305 L448 310 L446 315 L443 320 L441 325 L438 330 L436 335 L434 340 L430 345 L428 350 L429 355 L427 360 L426 365 L424 370 L422 375 L420 380 L419 385 L417 390 L414 395 L414 400 L412 405 L411 410 L409 415 L407 420 L406 425 L405 430 L404 435 L403 440 L402 445 L401 450 L400 455 L400 460 L400 465 L400 470 L400 475 L402 480 L400 485 L400 490 L402 495 L402 500 L400 505 L398 510 L398 515 L397 520 L397 525 L396 530 L396 535 L395 540 L394 545 L393 550 L394 555 L390 560 L394 565 L393 570 L393 575 L393 580 L392 585 L393 590 L390 595 L390 600 L389 605 L389 610 L389 615 L387 620 L387 625 L385 630 L382 635 L380 640 L353 645 L349 650 L341 655 L239 660 L230 665 L225 670 L222 675 L220 680 L218 685 L215 690 L214 695 L212 700 L210 705 L209 710 L207 715 L207 720 L204 725 L200 730 L198 735 L184 740 L182 745 L179 750 L173 755 L166 760 L159 765 L154 770 L146 775 L141 780 L136 785 L133 790 L118 795 L113 800 L111 805 L110 810 L109 815 L106 820 L101 825 L96 830 L96 835 L96 840 L96 845 L96 850 L96 855 L96 860 L96 865 L96 870 L96 875 L96 880 L96 885 L96 890 L96 895 L96 900 L96 905 L96 910 L96 915 L96 920 L96 925 L96 930 L96 935 L96 940 L96 945 L96 950 L96 955 L96 960 L96 965 L96 970 L96 975 L96 980 L96 985 L96 990 L96 995 L96 1000 L96 1005 L96 1010 L96 1015 L96 1020 L96 1025 L96 1030 L96 1035 L96 1040 L96 1045 L96 1050 L96 1055 L96 1060 L96 1065 L96 1070 L96 1075 L96 1080 L96 1085 L96 1090 L96 1095 L96 1100 L96 1105 L96 1110 L96 1115 L96 1120 L96 1125 L96 1130 L96 1135 L96 1140 L96 1145 L96 1150 L96 1155 L96 1160 L96 1165 L96 1170 L96 1175 L96 1180 L96 1185 L96 1190 L96 1195 L96 1200 L96 1205 L96 1210 L96 1215 L96 1220 L94 1225 L91 1230 L89 1235 L87 1240 L84 1245 L82 1250 L79 1255 L78 1260 L81 1265 L81 1270 L81 1275 L81 1280 L81 1285 L81 1290 L81 1295 L81 1300 L81 1305 L81 1310 L81 1315 L81 1320 L81 1325 L81 1330 L81 1335 L81 1340 L81 1345 L81 1350 L81 1355 L81 1360 L81 1365 L81 1370 L81 1375 L81 1380 L81 1385 L81 1390 L81 1395 L81 1400 L81 1405 L81 1410 L81 1415"/><path class="est-halo" d="M611 190 L644 190 L663 195 L672 200 L679 205 L686 210 L693 215 L696 220 L702 225 L704 230 L709 235 L713 240 L716 245 L720 250 L723 255 L726 260 L728 265 L732 270 L735 275 L737 280 L739 285 L741 290 L743 295 L745 300 L747 305 L748 310 L750 315 L752 320 L754 325 L756 330 L757 335 L759 340 L760 345 L761 350 L763 355 L765 360 L766 365 L767 370 L769 375 L770 380 L772 385 L772 390 L773 395 L774 400 L775 405 L777 410 L778 415 L779 420 L780 425 L781 430 L783 435 L784 440 L785 445 L786 450 L786 455 L788 460 L789 465 L790 470 L791 475 L792 480 L793 485 L794 490 L795 495 L796 500 L797 505 L798 510 L799 515 L801 520 L802 525 L803 530 L804 535 L801 540 L804 545 L806 550 L807 555 L805 560 L804 565 L806 570 L810 575 L809 580 L811 585 L812 590 L814 595 L815 600 L816 605 L817 610 L819 615 L820 620 L820 625 L821 630 L821 635 L821 640 L821 645 L822 650 L823 655 L823 660 L823 665 L823 670 L824 675 L824 680 L825 685 L825 690 L825 695 L825 700 L830 705 L830 710 L834 715 L843 720 L853 725 L866 730 L879 735 L893 740 L899 745 L901 750 L902 755 L902 760 L902 765 L902 770 L902 775 L902 780 L902 785 L903 790 L903 795 L904 800 L904 805 L905 810 L907 815 L909 820 L910 825 L910 830 L910 835 L910 840 L910 845 L910 850 L910 855 L910 860 L911 865 L911 870 L912 875 L912 880 L913 885 L914 890 L914 895 L915 900 L915 905 L916 910 L916 915 L917 920 L917 925 L917 930 L918 935 L918 940 L918 945 L918 950 L918 955 L918 960 L918 965 L918 970 L920 975 L925 980 L927 985 L927 990 L927 995 L927 1000 L927 1005 L927 1010 L927 1015 L927 1020 L927 1025 L927 1030 L927 1035 L927 1040 L927 1045 L927 1050 L927 1055 L927 1060 L927 1065 L927 1070 L927 1075 L927 1080 L927 1085 L927 1090 L927 1095 L927 1100 L927 1105 L927 1110 L927 1115 L927 1120 L927 1125 L927 1130 L927 1135 L928 1140 L928 1145 L929 1150 L930 1155 L930 1160 L930 1165 L930 1170 L930 1175 L930 1180 L930 1185 L931 1190 L932 1195 L933 1200 L935 1205 L935 1210 L934 1215 L933 1220 L932 1225 L932 1230 L932 1235 L932 1240 L932 1245 L932 1250 L930 1255 L927 1260 L927 1265 L927 1270 L927 1275 L927 1280 L927 1285 L927 1290 L927 1295 L927 1300 L927 1305 L927 1310 L927 1315 L927 1320 L927 1325 L927 1330 L927 1335 L927 1340 L927 1345 L927 1350 L927 1355 L927 1360 L927 1365 L927 1370 L927 1375 L927 1380 L927 1385 L927 1390 L927 1395 L927 1400 L927 1405 L927 1410 L927 1415"/></g>
+          <g class="g-oro"><path class="est-cometa" d="M611 190 L579 190 L560 195 L548 200 L538 205 L530 210 L523 215 L517 220 L510 225 L504 230 L500 235 L496 240 L492 245 L488 250 L484 255 L480 260 L476 265 L472 270 L469 275 L466 280 L462 285 L459 290 L456 295 L453 300 L451 305 L448 310 L446 315 L443 320 L441 325 L438 330 L436 335 L434 340 L430 345 L428 350 L429 355 L427 360 L426 365 L424 370 L422 375 L420 380 L419 385 L417 390 L414 395 L414 400 L412 405 L411 410 L409 415 L407 420 L406 425 L405 430 L404 435 L403 440 L402 445 L401 450 L400 455 L400 460 L400 465 L400 470 L400 475 L402 480 L400 485 L400 490 L402 495 L402 500 L400 505 L398 510 L398 515 L397 520 L397 525 L396 530 L396 535 L395 540 L394 545 L393 550 L394 555 L390 560 L394 565 L393 570 L393 575 L393 580 L392 585 L393 590 L390 595 L390 600 L389 605 L389 610 L389 615 L387 620 L387 625 L385 630 L382 635 L380 640 L353 645 L349 650 L341 655 L239 660 L230 665 L225 670 L222 675 L220 680 L218 685 L215 690 L214 695 L212 700 L210 705 L209 710 L207 715 L207 720 L204 725 L200 730 L198 735 L184 740 L182 745 L179 750 L173 755 L166 760 L159 765 L154 770 L146 775 L141 780 L136 785 L133 790 L118 795 L113 800 L111 805 L110 810 L109 815 L106 820 L101 825 L96 830 L96 835 L96 840 L96 845 L96 850 L96 855 L96 860 L96 865 L96 870 L96 875 L96 880 L96 885 L96 890 L96 895 L96 900 L96 905 L96 910 L96 915 L96 920 L96 925 L96 930 L96 935 L96 940 L96 945 L96 950 L96 955 L96 960 L96 965 L96 970 L96 975 L96 980 L96 985 L96 990 L96 995 L96 1000 L96 1005 L96 1010 L96 1015 L96 1020 L96 1025 L96 1030 L96 1035 L96 1040 L96 1045 L96 1050 L96 1055 L96 1060 L96 1065 L96 1070 L96 1075 L96 1080 L96 1085 L96 1090 L96 1095 L96 1100 L96 1105 L96 1110 L96 1115 L96 1120 L96 1125 L96 1130 L96 1135 L96 1140 L96 1145 L96 1150 L96 1155 L96 1160 L96 1165 L96 1170 L96 1175 L96 1180 L96 1185 L96 1190 L96 1195 L96 1200 L96 1205 L96 1210 L96 1215 L96 1220 L94 1225 L91 1230 L89 1235 L87 1240 L84 1245 L82 1250 L79 1255 L78 1260 L81 1265 L81 1270 L81 1275 L81 1280 L81 1285 L81 1290 L81 1295 L81 1300 L81 1305 L81 1310 L81 1315 L81 1320 L81 1325 L81 1330 L81 1335 L81 1340 L81 1345 L81 1350 L81 1355 L81 1360 L81 1365 L81 1370 L81 1375 L81 1380 L81 1385 L81 1390 L81 1395 L81 1400 L81 1405 L81 1410 L81 1415" pathLength="1000"/><path class="est-cometa" d="M611 190 L644 190 L663 195 L672 200 L679 205 L686 210 L693 215 L696 220 L702 225 L704 230 L709 235 L713 240 L716 245 L720 250 L723 255 L726 260 L728 265 L732 270 L735 275 L737 280 L739 285 L741 290 L743 295 L745 300 L747 305 L748 310 L750 315 L752 320 L754 325 L756 330 L757 335 L759 340 L760 345 L761 350 L763 355 L765 360 L766 365 L767 370 L769 375 L770 380 L772 385 L772 390 L773 395 L774 400 L775 405 L777 410 L778 415 L779 420 L780 425 L781 430 L783 435 L784 440 L785 445 L786 450 L786 455 L788 460 L789 465 L790 470 L791 475 L792 480 L793 485 L794 490 L795 495 L796 500 L797 505 L798 510 L799 515 L801 520 L802 525 L803 530 L804 535 L801 540 L804 545 L806 550 L807 555 L805 560 L804 565 L806 570 L810 575 L809 580 L811 585 L812 590 L814 595 L815 600 L816 605 L817 610 L819 615 L820 620 L820 625 L821 630 L821 635 L821 640 L821 645 L822 650 L823 655 L823 660 L823 665 L823 670 L824 675 L824 680 L825 685 L825 690 L825 695 L825 700 L830 705 L830 710 L834 715 L843 720 L853 725 L866 730 L879 735 L893 740 L899 745 L901 750 L902 755 L902 760 L902 765 L902 770 L902 775 L902 780 L902 785 L903 790 L903 795 L904 800 L904 805 L905 810 L907 815 L909 820 L910 825 L910 830 L910 835 L910 840 L910 845 L910 850 L910 855 L910 860 L911 865 L911 870 L912 875 L912 880 L913 885 L914 890 L914 895 L915 900 L915 905 L916 910 L916 915 L917 920 L917 925 L917 930 L918 935 L918 940 L918 945 L918 950 L918 955 L918 960 L918 965 L918 970 L920 975 L925 980 L927 985 L927 990 L927 995 L927 1000 L927 1005 L927 1010 L927 1015 L927 1020 L927 1025 L927 1030 L927 1035 L927 1040 L927 1045 L927 1050 L927 1055 L927 1060 L927 1065 L927 1070 L927 1075 L927 1080 L927 1085 L927 1090 L927 1095 L927 1100 L927 1105 L927 1110 L927 1115 L927 1120 L927 1125 L927 1130 L927 1135 L928 1140 L928 1145 L929 1150 L930 1155 L930 1160 L930 1165 L930 1170 L930 1175 L930 1180 L930 1185 L931 1190 L932 1195 L933 1200 L935 1205 L935 1210 L934 1215 L933 1220 L932 1225 L932 1230 L932 1235 L932 1240 L932 1245 L932 1250 L930 1255 L927 1260 L927 1265 L927 1270 L927 1275 L927 1280 L927 1285 L927 1290 L927 1295 L927 1300 L927 1305 L927 1310 L927 1315 L927 1320 L927 1325 L927 1330 L927 1335 L927 1340 L927 1345 L927 1350 L927 1355 L927 1360 L927 1365 L927 1370 L927 1375 L927 1380 L927 1385 L927 1390 L927 1395 L927 1400 L927 1405 L927 1410 L927 1415" pathLength="1000"/></g>
         </svg>
         <img src="cindy-alzate-postoperatorios-alicante.webp" srcset="cindy-alzate-postoperatorios-alicante-640.webp 640w, cindy-alzate-postoperatorios-alicante.webp 1100w" sizes="(max-width:700px) 90vw, 560px" alt="Cindy Alzate, especializada en cuidados postoperatorios en Alicante" width="1100" height="1650" fetchpriority="high">
       </figure>
@@ -1578,16 +1720,26 @@ body .confianza li{color:#4E3C2C!important}
         <div class="sep"><span></span></div>
         <p>Las primeras semanas son importantes. Unos buenos cuidados te ayudan a estar más cómoda, a recuperarte mejor y a sentirte bien durante tu recuperación.</p>
       </div>
-      <figure class="zonas rv">
-        <div class="zonas-arte"><img src="silueta-pareja.webp" width="1200" height="1433" alt="Ilustración en línea dorada de una mujer y un hombre"><div class="zonas-brillo" aria-hidden="true"></div>
-        
-        <button type="button" class="zp" style="left:22.5%;top:72.2%" aria-label="Fibrosis" aria-expanded="false"><span class="zp-txt"><b>Fibrosis</b><span>Zonas de tejido endurecido que pueden causar molestias.</span></span></button>
-        <button type="button" class="zp" style="left:83.3%;top:59.8%" aria-label="Seromas" aria-expanded="false"><span class="zp-txt"><b>Seromas</b><span>Acumulación de líquido. Si lo notas, avisa a tu cirujano: es él quien lo valora y decide qué hacer.</span></span></button>
-        <button type="button" class="zp" style="left:8.4%;top:54.1%" aria-label="Adherencias" aria-expanded="false"><span class="zp-txt"><b>Adherencias</b><span>Tejido que se "pega" y deja tirantez e irregularidades.</span></span></button>
-        <button type="button" class="zp" style="left:68.5%;top:43.9%" aria-label="Inflamación" aria-expanded="false"><span class="zp-txt"><b>Inflamación</b><span>Es normal tras la cirugía; te acompaño con drenaje manual cuando notas hinchazón o pesadez.</span></span></button>
+      <div class="nq" id="esnormal">
+        <div class="nq-pre">
+          <p class="nq-hora">Te has operado. Es de noche y te miras al espejo.</p>
+          <h3 class="nq-tit">¿Esto es normal?</h3>
+          <p class="nq-sub">Cada persona se recupera a su manera. Por eso empezamos por escucharte. ¿Qué notas tú?</p>
+        </div>
+        <div class="nq-chat">
+          <div class="nq-cab"><img src="cindy-chat.jpg" width="192" height="192" alt="" loading="lazy"><p><b>Cindy Alzate</b><span>Dudas frecuentes del postoperatorio</span></p></div>
+          <div class="nq-log" aria-live="polite">
+            <div class="nq-par" data-t="Hinchazón"><p class="nq-yo">Tengo mucha hinchazón, ¿es normal?</p><p class="nq-ella">Sí, la inflamación es habitual después de la cirugía. Se llama <b>edema postoperatorio</b> y suele disminuir de forma progresiva.</p><p class="nq-ella">La trabajamos con <b>drenaje linfático manual</b>: maniobras lentas y rítmicas que ayudan a movilizar el líquido acumulado y a aliviar la pesadez.</p></div>
+            <div class="nq-par" data-t="Zonas duras"><p class="nq-yo">Me noto zonas duras bajo la piel</p><p class="nq-ella">Puede tratarse de <b>fibrosis</b>: tejido cicatricial que se forma en exceso o de manera desordenada.</p><p class="nq-ella">Iniciamos nuestro <b>protocolo de fibrosis</b>: localizamos las zonas endurecidas y las trabajamos con masaje manual específico, que ayuda a suavizarlas. Cuando conviene, sumamos radiofrecuencia, ultrasonido o Tensa Max®. <a href="fibrosis-postoperatoria-alicante.html">Más sobre la fibrosis</a></p></div>
+            <div class="nq-par" data-t="Tirantez"><p class="nq-yo">Me tira al moverme</p><p class="nq-ella">Es una sensación habitual en el postoperatorio. También puede estar relacionada con <b>fibrosis o adherencias</b>, zonas donde el tejido se endurece.</p><p class="nq-ella">En el centro valoramos dónde está endurecido el tejido y <b>adaptamos el masaje</b> a tu cirugía y a la fase en la que estás.</p></div>
+            <div class="nq-par" data-t="Bulto con líquido"><p class="nq-yo">Me noto un bulto con líquido</p><p class="nq-ella">Una bolsa de líquido blanda, que se mueve al tocarla, puede ser un <b>seroma</b>. <b>Contacta hoy mismo con tu cirujano</b>: lo confirma con una ecografía.</p><p class="nq-ella">Una vez valorado, y siguiendo sus pautas, iniciamos nuestro <b>protocolo de cuidados tras un seroma</b> y seguimos a tu lado durante la recuperación.</p></div>
+            <div class="nq-par" data-t="¿Cuándo empiezo?"><p class="nq-yo">¿Cuándo puedo empezar con el masaje?</p><p class="nq-ella">En cuanto tengas el <b>visto bueno de tu cirujano</b>. Y si ya han pasado semanas o meses, también podemos empezar.</p><p class="nq-ella">En la primera cita hablamos de tu cirugía, valoramos las zonas y <b>organizamos tus sesiones</b> según el momento en el que estés.</p></div>
+          </div>
+          <div class="nq-dudas" role="group" aria-label="Elige tu duda"></div>
+          <a class="btn btn-oro js-wa nq-wa" href="https://wa.me/34645908061" target="_blank" rel="noopener">¿Y tú, qué notas? Escríbeme</a>
+        </div>
+        <p class="nq-nota">Respuestas orientativas: no sustituyen a tu cirujano. Si la inflamación crece de golpe, avísale. Si notas falta de aire o dolor en el pecho, llama al 112.</p>
       </div>
-        <p class="zonas-ayuda">Toca un punto</p>
-      </figure>
       <p class="nota rv">El postoperatorio <b>no es un extra</b>: es parte de tu cirugía.</p>
     </div>
   </section>
@@ -1605,7 +1757,7 @@ body .confianza li{color:#4E3C2C!important}
         <div>
           <div class="sv-destacado rv">
             <div class="sv-dtexto"><svg viewBox="0 0 32 32"><path d="M16 3c-5 7-9 11.5-9 17a9 9 0 0 0 18 0c0-5.5-4-10-9-17Z"/><path d="M11.5 20.5a4.5 4.5 0 0 0 4.5 4.5"/></svg><div><h3>Masaje y cuidados postoperatorios<small>Solo tras tu cirugía, con el alta de tu cirujano</small></h3><p>Después de tu cirugía preparo un protocolo de cuidados personalizado, porque cada cuerpo reacciona de una forma distinta. Realizo masaje postoperatorio con técnicas de drenaje linfático manual para cuidar tu recuperación: la sensación de hinchazón, las molestias y las zonas donde suelen aparecer la fibrosis o las adherencias. Acompaño a mujeres y hombres tras su cirugía.</p><p>Además, sigo de cerca tu evolución: si aparece algo que haya que valorar, lo trabajamos a tiempo o te indico que lo consultes con tu cirujano.</p></div></div>
-            <div class="sv-dfoto"><img width="1280" height="2272" src="rehab-cindy-foto4.webp" srcset="rehab-cindy-foto4-640.webp 640w, rehab-cindy-foto4.webp 1280w" sizes="(max-width:700px) 90vw, 420px" alt="Cindy Alzate Postoperatorios en su centro de Playa de San Juan, Alicante" loading="lazy" style="object-position:50% 58%"></div>
+            <div class="sv-dfoto"><img width="1280" height="2272" src="centro-cindy-postoperatorios.webp" srcset="centro-cindy-postoperatorios-640.webp 640w, centro-cindy-postoperatorios.webp 1280w" sizes="(max-width:760px) 90vw, 420px" alt="Cindy Alzate Postoperatorios en su centro de Playa de San Juan, Alicante" loading="lazy"></div>
           </div>
           <p class="serv-sub rv">Qué incluyen tus sesiones</p>
           <div class="lista-serv sv-resto">
@@ -1743,10 +1895,22 @@ body .confianza li{color:#4E3C2C!important}
       </div>
 
       <h3 class="op-tit rv">Lo que dicen mis clientas</h3>
-      <div class="g-resumen rv"><span class="g-nota">5,0</span><span class="g-stars" aria-hidden="true">★★★★★</span><span class="g-txt">18 reseñas de clientas en <b>Google</b></span><a class="g-btn" href="https://maps.google.com/?cid=1068244130171892962" target="_blank" rel="noopener">Ver todas en Google</a></div>
+      <div class="g-resumen rv"><span class="g-nota">5,0</span><span class="g-stars" aria-hidden="true">★★★★★</span><span class="g-txt">22 reseñas en <b>Google</b></span><a class="g-btn" href="https://maps.google.com/?cid=1068244130171892962" target="_blank" rel="noopener">Ver todas en Google</a></div>
 
       <div class="op-fila rv" role="region" aria-label="Opiniones de clientas en Google" tabindex="0">
           <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
+            <div class="res-media res-cita">
+              <div class="g-head"><span class="g-av" style="background:#75695E" aria-hidden="true">A</span><span class="g-who"><b>Andrea O.</b><small>Reseña de Google</small></span></div>
+              <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>Es una gran profesional, súper atenta, cuidadosa y pendiente de cada detalle. […] Se nota que le apasiona lo que hace. ¡Gracias, Cindy, por cuidarme y acompañarme tan bien en este proceso!</blockquote>
+              <img width="1000" height="670" loading="lazy" class="res-cita-logo" src="logo.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="res-txt">
+              <b>Postoperatorio de lipoabdominoplastia</b>
+              <span>5 estrellas en Google</span>
+            </div>
+          </article>
+        <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
             <div class="res-media res-cita">
               <div class="g-head"><span class="g-av" style="background:#7B6A58" aria-hidden="true">V</span><span class="g-who"><b>Vanesa C.</b><small>Reseña de Google</small></span></div>
               <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
@@ -1761,6 +1925,18 @@ body .confianza li{color:#4E3C2C!important}
 
           <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
             <div class="res-media res-cita">
+              <div class="g-head"><span class="g-av" style="background:#8C7A66" aria-hidden="true">I</span><span class="g-who"><b>Isabella M.</b><small>Reseña de Google</small></span></div>
+              <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>Me sentí segura desde mi primera consulta con ella gracias a su experiencia de muchos años, en un momento tan delicado. […] Arma un protocolo perfecto para cada etapa del posquirúrgico.</blockquote>
+              <img width="1000" height="670" loading="lazy" class="res-cita-logo" src="logo.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="res-txt">
+              <b>Postoperatorio de abdominoplastia y liposucción</b>
+              <span>5 estrellas en Google</span>
+            </div>
+          </article>
+        <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
+            <div class="res-media res-cita">
               <div class="g-head"><span class="g-av" style="background:#9A7B5F" aria-hidden="true">L</span><span class="g-who"><b>Ligia C.</b><small>Reseña de Google</small></span></div>
               <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
               <blockquote>Desde el primer momento me hizo sentir cómoda, resolvió todas mis dudas y me trató con mucho cariño y profesionalidad. Se nota que tiene experiencia y que se preocupa de verdad por sus pacientes. La recomiendo al 100%.</blockquote>
@@ -1773,6 +1949,18 @@ body .confianza li{color:#4E3C2C!important}
           </article>
 
           <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
+            <div class="res-media res-cita">
+              <div class="g-head"><span class="g-av" style="background:#7B6A58" aria-hidden="true">C</span><span class="g-who"><b>Claudia A.</b><small>Reseña de Google</small></span></div>
+              <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>Desde el primer día que caí en sus manos conectamos de inmediato. Es una profesional, me indicó y guió en todo momento. En mi caso me operé fuera de España y ella fue quien me asesoraba cada semana.</blockquote>
+              <img width="1000" height="670" loading="lazy" class="res-cita-logo" src="logo.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="res-txt">
+              <b>Postoperatorio de mastopexia y abdominoplastia</b>
+              <span>5 estrellas en Google</span>
+            </div>
+          </article>
+        <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
             <div class="res-media res-cita">
               <div class="g-head"><span class="g-av" style="background:#775C42" aria-hidden="true">M</span><span class="g-who"><b>Melany D.</b><small>Reseña de Google</small></span></div>
               <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
@@ -1787,6 +1975,18 @@ body .confianza li{color:#4E3C2C!important}
 
           <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
             <div class="res-media res-cita">
+              <div class="g-head"><span class="g-av" style="background:#9A7B5F" aria-hidden="true">G</span><span class="g-who"><b>Gladifer A.</b><small>Reseña de Google</small></span></div>
+              <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>Se nota que sabe lo que hace y que trabaja con mucho cuidado, profesionalidad y dedicación. Además, es una persona muy cercana, atenta y que te transmite mucha confianza durante todo el proceso.</blockquote>
+              <img width="1000" height="670" loading="lazy" class="res-cita-logo" src="logo.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="res-txt">
+              <b>Postoperatorio de lipotransferencia</b>
+              <span>5 estrellas en Google</span>
+            </div>
+          </article>
+        <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
+            <div class="res-media res-cita">
               <div class="g-head"><span class="g-av" style="background:#6F625A" aria-hidden="true">M</span><span class="g-who"><b>María José R.</b><small>Reseña de Google</small></span></div>
               <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
               <blockquote>Su formación, profesionalidad y sensibilidad te acompañan en un proceso clave. Repetiría un millón de veces con ella.</blockquote>
@@ -1800,6 +2000,18 @@ body .confianza li{color:#4E3C2C!important}
 
           <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
             <div class="res-media res-cita">
+              <div class="g-head"><span class="g-av" style="background:#6F625A" aria-hidden="true">D</span><span class="g-who"><b>Davinia R.</b><small>Reseña de Google</small></span></div>
+              <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>Desde el primer día me ha transmitido muchísima confianza. Es una persona atenta, cercana y muy pendiente de cómo va evolucionando el cuerpo.</blockquote>
+              <img width="1000" height="670" loading="lazy" class="res-cita-logo" src="logo.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="res-txt">
+              <b>Postoperatorio</b>
+              <span>5 estrellas en Google</span>
+            </div>
+          </article>
+        <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
+            <div class="res-media res-cita">
               <div class="g-head"><span class="g-av" style="background:#775C42" aria-hidden="true">H</span><span class="g-who"><b>Hieraldin A.</b><small>Reseña de Google</small></span></div>
               <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
               <blockquote>La mejor de todo Alicante. Estuvo encargada de mi postoperatorio luego de mi lipo y no pude estar en mejores manos: muy profesional y cariñosa. Me hizo sentir muy segura desde el primer día y me acompañó en todo el proceso.</blockquote>
@@ -1812,6 +2024,18 @@ body .confianza li{color:#4E3C2C!important}
           </article>
 
           <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
+            <div class="res-media res-cita">
+              <div class="g-head"><span class="g-av" style="background:#75695E" aria-hidden="true">A</span><span class="g-who"><b>Anne D.</b><small>Reseña de Google</small></span></div>
+              <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>Cindy fue mi ángel de la guarda y con mucho profesionalismo, su amor a su trabajo, su paciencia y su buen humor […]. Te deseo lo mejor, Cindy, eres muy grande.</blockquote>
+              <img width="1000" height="670" loading="lazy" class="res-cita-logo" src="logo.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="res-txt">
+              <b>Postoperatorio de lifting</b>
+              <span>5 estrellas en Google</span>
+            </div>
+          </article>
+        <article class="res-card res-testimonio res-google" aria-roledescription="reseña de Google">
             <div class="res-media res-cita">
               <div class="g-head"><span class="g-av" style="background:#8C7A66" aria-hidden="true">A</span><span class="g-who"><b>Anyul G.</b><small>Reseña de Google</small></span></div>
               <span class="g-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
@@ -1884,53 +2108,92 @@ body .confianza li{color:#4E3C2C!important}
 @media (prefers-reduced-motion:reduce){.cf .cf-card,.op-fila .res-card{transition:none}}
 </style>
 <script>
-// Casos en carrusel 3D: flechas, deslizar con el dedo o tocar la tarjeta de al lado
+// Casos reales: al llegar se ve el antes, una línea de luz descubre el después y la barra queda en el centro para moverla
 (function(){
   var cf=document.querySelector('.cf');if(!cf)return;
   var esc=cf.querySelector('.cf-escena'),cards=[].slice.call(esc.querySelectorAll('.cf-card')),n=cards.length,k=0;
-  var puntos=cf.querySelector('.cf-puntos'),cont=cf.querySelector('.cf-cont'),mq=matchMedia('(max-width:620px)');
-  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,movido=false,x0=null;
-  cards.forEach(function(c,i){
-    var b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',function(){ir(i);});puntos.appendChild(b);
-    var v=c.querySelector('video');if(v)v.addEventListener('play',function(){if(!c.classList.contains('activa'))v.pause();});
-  });
-  function pinta(){
-    var m=mq.matches;
-    cards.forEach(function(c,i){
-      var d=((i-k)%n+n)%n;if(d>n/2)d-=n;var a=Math.abs(d);
-      c.style.transform='translateX('+(d*(m?60:74))+'%) translateZ('+(-a*(m?110:170))+'px) rotateY('+(-d*(m?24:32))+'deg)';
-      c.style.opacity=a>1?0:(a?.5:1);c.style.zIndex=10-a;c.style.pointerEvents=a>1?'none':'';
-      c.classList.toggle('activa',!a);c.setAttribute('aria-hidden',a?'true':'false');c.inert=a>1;
-      c.querySelectorAll('input,button,a,video').forEach(function(e){if(a)e.setAttribute('tabindex','-1');else e.removeAttribute('tabindex');});
-      var v=c.querySelector('video');if(v&&a)v.pause();
+  var puntos=cf.querySelector('.cf-puntos'),cont=cf.querySelector('.cf-cont');
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,vista=false,turno=0,x0=null;
+  cf.classList.remove('rv');cf.classList.add('barrido');puntos.removeAttribute('aria-hidden');
+
+  var ba=cards.map(function(c){
+    var b=c.querySelector('.ba'),i=b.querySelector('input'),o={b:b,i:i,visto:false};
+    o.pon=function(v){
+      b.style.setProperty('--pos',v+'%');
+      b.classList.toggle('solo-antes',v>82);b.classList.toggle('solo-despues',v<18);
+    };
+    i.addEventListener('input',function(){para(o);o.pon(+i.value);});
+    i.addEventListener('pointerdown',function(){para(o);});
+    // la foto real de la herida solo se descarga al pulsar «Ver el antes»
+    var ver=b.querySelector('.ba-ver');
+    if(ver)ver.addEventListener('click',function(){
+      var im=b.querySelector('.ba-antes img');para(o);im.src=im.getAttribute('data-real');b.classList.remove('velado');i.focus({preventScroll:true});revela(o);
     });
+    o.pon(rm?50:100);
+    return o;
+  });
+  function para(o){turno++;o.visto=true;o.b.classList.remove('auto','barriendo');o.b.classList.add('vivo');}
+  function carga(c){return Promise.all([].map.call(c.querySelectorAll('.ba img'),function(m){m.loading='eager';return m.decode?m.decode().catch(function(){}):0;}));}
+  function espera(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function mueve(o,de,a,ms,t){
+    return new Promise(function(r){
+      var ini=null;
+      requestAnimationFrame(function paso(h){
+        if(t!==turno)return r();
+        if(ini===null)ini=h;var p=Math.min(1,(h-ini)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+        o.pon(de+(a-de)*e);if(p<1)requestAnimationFrame(paso);else r();
+      });
+    });
+  }
+  // antes quieto, barrido de luz, después quieto y barra al centro
+  function revela(o){
+    var t=++turno,b=o.b;o.visto=true;
+    if(rm){o.i.value=50;o.pon(50);return;}
+    b.classList.add('auto');b.classList.remove('barriendo');o.pon(100);
+    function sigo(){return t===turno;}
+    carga(b.parentNode).then(function(){if(sigo())b.classList.add('vivo');return espera(1500);})
+    .then(function(){if(!sigo())return;b.classList.add('barriendo');return mueve(o,100,0,2400,t);})
+    .then(function(){if(!sigo())return;b.classList.remove('barriendo');return espera(1500);})
+    .then(function(){if(!sigo())return;return mueve(o,0,50,1100,t);})
+    .then(function(){if(!sigo())return;o.i.value=50;b.classList.remove('auto');});
+  }
+
+  cards.forEach(function(c,i){
+    var m=document.createElement('button'),f=c.querySelector('.ba-desp'),im=document.createElement('img');
+    m.type='button';m.setAttribute('aria-label','Ver caso '+(i+1)+': '+c.querySelector('.res-txt b').textContent);
+    im.loading='lazy';im.alt='';im.width=f.getAttribute('width');im.height=f.getAttribute('height');im.src=f.getAttribute('src');
+    m.appendChild(im);m.addEventListener('click',function(){if(i!==k)ir(i,i>k?1:-1);else if(vista)revela(ba[k]);});puntos.appendChild(m);
+  });
+  function marca(){
+    cards.forEach(function(c,i){var a=i===k;c.classList.toggle('activa',a);c.inert=!a;c.setAttribute('aria-hidden',a?'false':'true');});
     [].forEach.call(puntos.children,function(b,i){b.setAttribute('aria-current',i===k?'true':'false');});
     cont.textContent='Caso '+(k+1)+' de '+n;
-    var v=cards[k].querySelector('video');
-    if(v&&!rm){var r=v.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)v.play().catch(function(){});}
   }
-  function ir(i){k=((i%n)+n)%n;pinta();}
-  cf.querySelector('.cf-prev').addEventListener('click',function(){ir(k-1);});
-  cf.querySelector('.cf-next').addEventListener('click',function(){ir(k+1);});
-  esc.addEventListener('keydown',function(e){if(e.target.matches('input'))return;if(e.key==='ArrowLeft'){ir(k-1);e.preventDefault();}if(e.key==='ArrowRight'){ir(k+1);e.preventDefault();}});
-  esc.addEventListener('pointerdown',function(e){movido=false;x0=e.target.closest('.activa input')?null:e.clientX;});
-  esc.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45){movido=true;ir(k+(dx<0?1:-1));}});
-  esc.addEventListener('click',function(e){
-    if(movido){e.preventDefault();e.stopPropagation();movido=false;return;}
-    var c=e.target.closest('.cf-card');if(c&&!c.classList.contains('activa')){e.preventDefault();e.stopPropagation();ir(cards.indexOf(c));}
-  },true);
-  mq.addEventListener&&mq.addEventListener('change',pinta);
-  // Comparador antes/después; la foto real del antes solo se descarga al pulsar «Ver el antes»
-  cf.querySelectorAll('.ba').forEach(function(b){
-    var i=b.querySelector('input');function set(){b.style.setProperty('--pos',i.value+'%');}i.addEventListener('input',set);set();
-    var ver=b.querySelector('.ba-ver');
-    if(ver)ver.addEventListener('click',function(){var im=b.querySelector('.ba-antes img');im.src=im.getAttribute('data-real');b.classList.remove('velado');i.focus({preventScroll:true});});
-  });
-  pinta();
-  // Opiniones: flechas para ordenador
-  var f=document.querySelector('.op-fila');
-  if(f){document.querySelector('.op-prev').addEventListener('click',function(){f.scrollBy({left:-318,behavior:rm?'auto':'smooth'});});
-       document.querySelector('.op-next').addEventListener('click',function(){f.scrollBy({left:318,behavior:rm?'auto':'smooth'});});}
+  function ir(j,dir){
+    j=((j%n)+n)%n;if(j===k)return;
+    var sale=cards[k],entra=cards[j];turno++;
+    cards.forEach(function(c){c.classList.remove('sale');});
+    ba[k].b.classList.remove('auto','barriendo','vivo');
+    ba[j].b.classList.remove('vivo');if(!rm)ba[j].pon(100);
+    // la foto nueva entra por encima y la anterior se aparta a menos velocidad
+    entra.classList.add('sin');entra.style.transform='translateX('+dir*100+'%)';
+    sale.classList.add('sale');k=j;marca();void entra.offsetWidth;
+    entra.classList.remove('sin');entra.style.transform='none';sale.style.transform='translateX('+(-dir*32)+'%)';
+    setTimeout(function(){if(cards[k]!==sale)sale.classList.remove('sale');},820);
+    if(vista)revela(ba[k]);else ba[k].visto=false;
+    carga(cards[(k+1)%n]);
+  }
+  cf.querySelector('.cf-prev').addEventListener('click',function(){ir(k-1,-1);});
+  cf.querySelector('.cf-next').addEventListener('click',function(){ir(k+1,1);});
+  esc.addEventListener('keydown',function(e){if(e.target.matches('input'))return;if(e.key==='ArrowLeft'){ir(k-1,-1);e.preventDefault();}if(e.key==='ArrowRight'){ir(k+1,1);e.preventDefault();}});
+  // sobre la foto el dedo mueve la barra; sobre el texto, cambia de caso
+  esc.addEventListener('pointerdown',function(e){x0=e.target.closest('.ba')?null:e.clientX;});
+  esc.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45)ir(k+(dx<0?1:-1),dx<0?1:-1);});
+  marca();
+  new IntersectionObserver(function(es){
+    vista=es[es.length-1].isIntersecting;
+    if(vista&&!ba[k].visto){revela(ba[k]);carga(cards[(k+1)%n]);}
+  },{threshold:.5}).observe(esc);
 })();
 </script>
 
@@ -1969,15 +2232,15 @@ body .confianza li{color:#4E3C2C!important}
 
       <div class="bio">
         <div class="cm-intro rv">
-          <blockquote class="cm-frase">Empecé en una pequeña habitación de mi casa con una convicción: hacer las cosas bien.</blockquote>
-          <ul class="cm-datos"><li>TCAE · Título homologado</li><li>Especializada en Madrid</li></ul>
+          
+          <ul class="cm-datos"><li>Especializada en Madrid</li></ul>
           <div class="cm-video">
             <div class="ft-media cm-vmedia"><video src="formacion-anatomia-v4.mp4" poster="formacion-anatomia-portada4.webp" aria-label="Formación de Cindy Alzate en anatomía con disección real" playsinline preload="none"></video><button class="ft-play" type="button" aria-label="Reproducir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
             <div class="cm-vtxt"><span class="cm-vtag">Formación real</span><b>Anatomía con disección real</b><span>American Anatomy Institute · Universidad Complutense de Madrid</span></div>
           </div>
           <button type="button" class="cm-btn" aria-expanded="false" aria-controls="historia"><span>Conoce mi historia</span><i aria-hidden="true">+</i></button>
           <div class="texto" id="historia" hidden>
-          <p>Soy Cindy, Técnica en Cuidados Auxiliares de Enfermería, formada en Colombia y con título homologado en España. Me he especializado en cuidados postoperatorios de cirugía estética con varias formaciones en Carol's Hands (Madrid).</p>
+          <p>Soy Cindy. Mi vocación por cuidar empezó en Colombia, donde me titulé y trabajé en el área de enfermería.</p><p>En España tengo el título homologado como Técnica en Cuidados Auxiliares de Enfermería, y me he especializado en cuidados postoperatorios de cirugía estética con varias formaciones en Carol's Hands (Madrid).</p>
           <p>Para mí cada clienta es única. Escucho, explico cada paso y te cuido como me gustaría que cuidaran de alguien a quien quiero. Soy mamá, y esa forma de cuidar la llevo a mi trabajo cada día.</p>
         </div>
         </div>
@@ -1995,13 +2258,13 @@ body .confianza li{color:#4E3C2C!important}
         </div>
         <div class="fm-baraja">
           <div class="fm-mazo" role="region" aria-roledescription="carrusel" aria-label="Fotos de mi formación" tabindex="0">
+            <figure data-p="2"><img width="900" height="1125" src="formacion-thais-leon-masaje.webp" alt="Cindy Alzate practicando técnicas de moldeo y definición corporal en la formación del Método Thais Leon" loading="lazy"></figure>
+            <figure data-p="2"><img width="900" height="1125" src="formacion-thais-leon-certificado-2.webp" alt="Cindy Alzate recibe de Thais Leon el certificado de la formación del Método Thais Leon" loading="lazy"></figure>
             <figure data-p="0"><img width="1028" height="1458" src="formacion-taping-2.webp" alt="Cindy Alzate aplicando taping durante una formación práctica con Carol's Hands" loading="lazy"></figure>
             <figure data-p="0"><img width="900" height="1125" src="formacion-carol-anatomia.webp" alt="Cindy Alzate junto a Ana Carolina Pacheco, fundadora de Carol's Hands, en The Real Experience of Anatomy del American Anatomy Institute" loading="lazy"></figure>
             <figure data-p="0"><img width="900" height="1125" src="formacion-certificado-carol-2.webp" alt="Cindy Alzate recibe de Carol Pacheco el certificado de formación en cuidados y recuperación en el postoperatorio de Carol's Hands" loading="lazy"></figure>
             <figure data-p="1"><img width="720" height="900" src="form-car-clase.webp" alt="Cindy Alzate atenta durante una clase teórica de The Real Experience of Anatomy" loading="lazy"></figure>
             <figure data-p="1"><img width="900" height="1125" src="form-car-5.webp" alt="Cindy Alzate con la acreditación de The Real Experience of Anatomy" loading="lazy"></figure>
-            <figure data-p="2"><img width="900" height="1125" src="formacion-thais-leon-masaje.webp" alt="Cindy Alzate practicando técnicas de moldeo y definición corporal en la formación del Método Thais Leon" loading="lazy"></figure>
-            <figure data-p="2"><img width="900" height="1125" src="formacion-thais-leon-certificado-2.webp" alt="Cindy Alzate recibe de Thais Leon el certificado de la formación del Método Thais Leon" loading="lazy"></figure>
           </div>
           <div class="fm-ctrl">
             <button type="button" class="cf-btn fm-prev" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -2514,5 +2777,127 @@ window.addEventListener('load',eq);window.addEventListener('resize',function(){c
 })();
 </script>
 
-</body>
+<script>
+// Reseñas en cubo: gira una cara, se para para leer y sigue. Dedo, flechas, teclado y botón de pausa.
+(function(){
+  var f=document.querySelector('.op-fila'),ctrl=document.querySelector('.op-ctrl');if(!f||!ctrl)return;
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var txt=ctrl.querySelector('span'),cards=[].slice.call(f.querySelectorAll('.res-card'));
+  // última cara: nota, número de reseñas y enlace, copiados del resumen que ya está en la página
+  var res=document.querySelector('.g-resumen');
+  if(res){
+    var g=document.createElement('article');g.className='res-card cara-g';g.setAttribute('aria-label','Resumen de reseñas en Google');
+    [].forEach.call(res.children,function(c){g.appendChild(c.cloneNode(true));});cards.push(g);
+  }
+  var n=cards.length,cur=0,R=0,W=0,t=0,vista=false,pausa=rm,quieto=false,x0=null,y0=0,dx=0,arrastra=false;
+  var eje=document.createElement('div'),cuerpo=document.createElement('div'),suelo=document.createElement('div'),piezas=[];
+  eje.className='eje';cuerpo.className='cuerpo';suelo.className='suelo';eje.appendChild(cuerpo);
+  function pieza(c){var e=document.createElement('div');e.className=c;e.setAttribute('aria-hidden','true');cuerpo.appendChild(e);piezas.push(e);return e;}
+  cards.forEach(function(c){
+    cuerpo.appendChild(c);
+    // si el navegador deja la imagen para luego, el cubo ya se ha medido: se carga con él
+    var i=c.querySelector('img');if(i){i.loading='eager';i.draggable=false;}
+  });
+  f.insertBefore(suelo,f.firstChild);f.appendChild(eje);f.classList.remove('rv');f.classList.add('cubo');ctrl.classList.add('con-cubo');
+
+  function medir(){
+    var v=document.documentElement.clientWidth,a=v<620?13:18;
+    W=v<620?Math.min(320,v-70):390;var D=W/2+a,q=a*Math.SQRT2,H=0;
+    f.style.setProperty('--cubo-w',W+'px');f.style.setProperty('--cubo-a',a+'px');f.style.setProperty('--cubo-d',D+'px');
+    f.classList.add('midiendo');cards.forEach(function(c){H=Math.max(H,c.offsetHeight);});f.classList.remove('midiendo');
+    H=Math.ceil(H/2)*2;f.style.setProperty('--cubo-h',H+'px');
+    piezas.forEach(function(e){e.remove();});piezas=[];
+    function pon(e,w,h,tr){e.style.cssText='width:'+w+'px;height:'+h+'px;margin:'+(-h/2)+'px 0 0 '+(-w/2)+'px;transform:'+tr;}
+    for(var i=0;i<4;i++){
+      var r='rotateY('+i*90+'deg) ';
+      pon(pieza('canto'),q+1,H+1,'rotateY('+(i*90+45)+'deg) translateZ('+(D-a/2)*Math.SQRT2+'px)');
+      [-1,1].forEach(function(s){
+        pon(pieza('canto h'),W+1,q+1,r+'translate3d(0,'+s*(H/2+a/2)+'px,'+(W/2+a/2)+'px) rotateX('+(-s*45)+'deg)');
+        // esquina: triángulo entre los tres cantos
+        var e=pieza('punta'+(s>0?' b':'')),al=q*Math.sqrt(3)/2,c=W/2+a/3;
+        e.style.cssText='width:'+(q+1)+'px;height:'+(al+1)+'px;margin:'+(s<0?-al*2/3:-al/3)+'px 0 0 '+(-(q+1)/2)+'px;transform-origin:50% '+(s<0?'66.67%':'33.33%')+
+          ';transform:'+r+'translate3d('+c+'px,'+s*(H/2+a/3)+'px,'+c+'px) rotateY(45deg) rotateX('+(-s*35.264)+'deg)';
+      });
+    }
+    pon(pieza('tapa'),W,W,'translateY('+(-(H/2+a))+'px) rotateX(90deg)');
+  }
+  function mod(i){return((i%n)+n)%n;}
+  function gira(extra){cuerpo.style.transform='rotateY('+(-cur*90+(extra||0))+'deg)';}
+  function coloca(){
+    cards.forEach(function(c){c.classList.remove('cerca','frente','brilla');c.inert=true;c.setAttribute('aria-hidden','true');});
+    [-1,1,0].forEach(function(d){var c=cards[mod(cur+d)];c.style.setProperty('--cubo-g',(cur+d)*90+'deg');c.classList.add('cerca');});
+    var a=cards[mod(cur)];a.classList.add('frente','brilla');a.inert=false;a.removeAttribute('aria-hidden');
+    txt.textContent=(mod(cur)+1)+' de '+n;gira();
+  }
+  // se para más tiempo en las reseñas largas
+  function espera(){var q=cards[mod(cur)].querySelector('blockquote');return 2600+(q?q.textContent.length*28:1800);}
+  function programa(){clearTimeout(t);if(vista&&!pausa&&!quieto&&!document.hidden)t=setTimeout(function(){va(1);},espera());}
+  function va(d){
+    cur+=d;coloca();
+    // al girar se aleja y se inclina un poco: se ven la tapa y las esquinas
+    if(!rm&&eje.animate){var D='calc(var(--cubo-d) * -1)';
+      eje.animate([{transform:'translateZ('+D+') rotateX(0deg)'},{transform:'translateZ(calc(var(--cubo-d) * -1 - 190px)) rotateX(-9deg)',offset:.48},{transform:'translateZ('+D+') rotateX(0deg)'}],{duration:900,easing:'ease-in-out'});}
+    programa();
+  }
+  var bp=document.createElement('button');bp.type='button';bp.className='cf-btn op-pausa';
+  function pintaPausa(){bp.setAttribute('aria-label',pausa?'Girar solo':'Parar el giro');
+    bp.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+(pausa?'M8 5l11 7-11 7z':'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z')+'"/></svg>';}
+  bp.addEventListener('click',function(){pausa=!pausa;pintaPausa();programa();});pintaPausa();ctrl.appendChild(bp);
+  ctrl.querySelector('.op-prev').addEventListener('click',function(){va(-1);});
+  ctrl.querySelector('.op-next').addEventListener('click',function(){va(1);});
+  f.addEventListener('keydown',function(e){if(e.target!==f)return;if(e.key==='ArrowRight'){e.preventDefault();va(1);}if(e.key==='ArrowLeft'){e.preventDefault();va(-1);}});
+  // con el dedo apoyado se para; al deslizar, el cubo sigue al dedo
+  f.addEventListener('pointerdown',function(e){if(e.button)return;x0=e.clientX;y0=e.clientY;dx=0;arrastra=false;quieto=true;clearTimeout(t);});
+  addEventListener('pointermove',function(e){
+    if(x0===null)return;dx=e.clientX-x0;
+    if(!arrastra&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-y0)){arrastra=true;cuerpo.classList.add('dedo');}
+    if(arrastra)gira(Math.max(-85,Math.min(85,dx/W*80)));
+  });
+  function suelta(){
+    if(x0===null)return;x0=null;quieto=false;cuerpo.classList.remove('dedo');
+    if(arrastra&&Math.abs(dx)>W*.16){cur+=dx<0?1:-1;coloca();}else gira();
+    programa();
+  }
+  addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
+  f.addEventListener('click',function(e){if(arrastra){e.preventDefault();e.stopPropagation();arrastra=false;}},true);
+  f.addEventListener('dragstart',function(e){e.preventDefault();});
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    f.addEventListener('pointerenter',function(){quieto=true;clearTimeout(t);});
+    f.addEventListener('pointerleave',function(){if(x0===null){quieto=false;programa();}});
+  }
+  document.addEventListener('visibilitychange',programa);
+  new IntersectionObserver(function(es){vista=es[es.length-1].isIntersecting;programa();},{threshold:.55}).observe(f);
+  var ancho=0;function rehacer(){var v=document.documentElement.clientWidth;if(v!==ancho){ancho=v;medir();}}
+  rehacer();coloca();addEventListener('resize',rehacer);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(medir);
+})();
+</script>
+<script>
+// ¿Esto es normal?: se escribe la pregunta y el chat responde a la duda elegida
+(function(){
+  var c=document.getElementById('esnormal');if(!c)return;
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ps=[].slice.call(c.querySelectorAll('.nq-par')),caja=c.querySelector('.nq-dudas'),tit=c.querySelector('.nq-tit'),r=[],bs;
+  function tras(ms,f){r.push(setTimeout(f,ms));}
+  function abre(i,ya){
+    r.forEach(clearTimeout);r=[];
+    ps.forEach(function(p,k){p.classList.toggle('on',k===i);[].forEach.call(p.children,function(m){m.classList.remove('va');if(k===i)m.classList.remove('ya');});});
+    bs.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');});
+    var m=ps[i].children;
+    if(ya||rm){[].forEach.call(m,function(x){x.classList.add('ya');});return;}
+    void ps[i].offsetWidth;
+    var t=80;tras(t,function(){m[0].classList.add('ya');});t+=520;
+    [].slice.call(m,1).forEach(function(x){tras(t,function(){x.classList.add('va');});t+=1000;tras(t,function(){x.classList.remove('va');x.classList.add('ya');});t+=420;});
+  }
+  ps.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p.dataset.t;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){abre(i);});caja.appendChild(b);});
+  bs=[].slice.call(caja.children);c.classList.add('js');
+  if(rm||!('IntersectionObserver' in window)){abre(0,true);return;}
+  // la pregunta se escribe letra a letra (el lector de pantalla la lee entera)
+  var txt=tit.textContent;tit.setAttribute('aria-label',txt);tit.textContent='';
+  var ls=[];txt.split(' ').forEach(function(w,k){if(k)tit.appendChild(document.createTextNode(' '));var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.style.whiteSpace='nowrap';w.split('').forEach(function(l){var e=document.createElement('i');e.textContent=l;s.appendChild(e);ls.push(e);});tit.appendChild(s);});
+  ls.forEach(function(e){e.style.opacity=0;});
+  var o1=new IntersectionObserver(function(e){if(!e[e.length-1].isIntersecting)return;o1.disconnect();ls.forEach(function(l,k){setTimeout(function(){l.style.opacity='';},250+k*75);});},{threshold:.6});o1.observe(tit);
+  var tocado=false;caja.addEventListener('click',function(){tocado=true;});
+  var o2=new IntersectionObserver(function(e){if(!e[e.length-1].isIntersecting)return;o2.disconnect();setTimeout(function(){if(!tocado)abre(0);},350);},{threshold:.35});o2.observe(c.querySelector('.nq-log'));
+})();
+</script></body>
 </html>
